@@ -1,0 +1,528 @@
+/* Browse page of The Starred Guide to Claude. The design is the owner's Broking and Wealth Library, ported unchanged
+   in ken-base.css. This file holds only what our content needs beyond it, and every value is a ken-base token:
+   a panel with no tray (each section floats on the page), section headings that carry their numbers, one shared
+   callout, a sort control above the results, cards with a colour and a symbol per part, and a one-line note. */
+
+/* ---------- tokens we add ---------- */
+/* four more part colours so that all twelve parts differ (the same values as the colour table in covers.html) */
+:root{
+  --k8:#5f7be6; --k8-bg:#e6ebfd; --k8-fg:#2a3f9e;
+  --k9:#2f8f5b; --k9-bg:#dff2e7; --k9-fg:#1a5435;
+  --k10:#a455b8; --k10-bg:#f3e4f7; --k10-fg:#6a2a7c;
+  --k11:#b5714a; --k11-bg:#f7e9df; --k11-fg:#6e3d20;
+  --strip-h:74px; --foot-h:40px; --star:#8a5a00;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --canvas:#13151b; --s1:#1e222c; --s2:#0d0f14; --star:var(--warn);
+  --k8:#8fa4f5; --k8-bg:#1f2a52; --k8-fg:#c9d4fb; --k9:#5fc48c; --k9-bg:#163524; --k9-fg:#aee3c4;
+  --k10:#cf8be0; --k10-bg:#3a1f43; --k10-fg:#ecc6f5; --k11:#dba07d; --k11-bg:#40291b; --k11-fg:#f1cfb8;
+}}
+:root[data-theme="dark"]{
+  --canvas:#13151b; --s1:#1e222c; --s2:#0d0f14; --star:var(--warn);
+  --k8:#8fa4f5; --k8-bg:#1f2a52; --k8-fg:#c9d4fb; --k9:#5fc48c; --k9-bg:#163524; --k9-fg:#aee3c4;
+  --k10:#cf8be0; --k10-bg:#3a1f43; --k10-fg:#ecc6f5; --k11:#dba07d; --k11-bg:#40291b; --k11-fg:#f1cfb8;
+}
+.g8{--gbg:var(--k8-bg);--gfg:var(--k8-fg);--gline:var(--k8);--gdot:var(--k8)}
+.g9{--gbg:var(--k9-bg);--gfg:var(--k9-fg);--gline:var(--k9);--gdot:var(--k9)}
+.g10{--gbg:var(--k10-bg);--gfg:var(--k10-fg);--gline:var(--k10);--gdot:var(--k10)}
+.g11{--gbg:var(--k11-bg);--gfg:var(--k11-fg);--gline:var(--k11);--gdot:var(--k11)}
+
+/* ---------- page frame ---------- */
+a.brand{text-decoration:none}
+.bar,.bar.kbar,.shell,.pagefoot{max-width:1560px}
+body[data-view="browse"]{padding-bottom:0}
+@media (min-width:901px){
+  #browse{grid-template-columns:304px minmax(0,1fr);gap:24px;height:calc(100vh - var(--strip-h) - var(--foot-h));padding-top:6px;padding-bottom:0}
+  #main{padding:6px 14px 24px;margin:-6px -14px 0;gap:0}
+}
+@media (min-width:1101px){#browse{grid-template-columns:324px minmax(0,1fr)}}
+
+/* the part symbol: a small tinted tile holding a line drawing, the same wherever the part appears */
+.sym{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--gdot) 24%,var(--s1));color:var(--gfg)}
+.sym svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sym.star{background:var(--warn-bg);color:var(--warn)}
+.sym.star svg{fill:currentColor;stroke:none}
+
+/* ---------- left panel: no tray; the buttons and every section float on the page ---------- */
+#rail{background:none;box-shadow:none;border-radius:0;gap:12px;padding:6px 12px 24px;margin:-6px -12px 0;scrollbar-width:thin}
+.railtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 auto;min-height:38px;padding:0 10px;border-radius:var(--r-full);background:var(--s1);color:var(--ink);
+  font:650 13.5px/1 var(--ui);white-space:nowrap;box-shadow:var(--e1);transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+.rbtn:hover{box-shadow:var(--e2);transform:translateY(-1px)}
+.rbtn:active{transform:none;box-shadow:var(--e1)}
+.rbtn[aria-disabled="true"]{background:var(--s2);box-shadow:none;transform:none;cursor:default}
+.rbtn[aria-disabled="true"]:focus-visible{box-shadow:var(--ring)}
+.rbtn.on{background:var(--inv);color:var(--on-inv)}
+.rbtn svg{flex:none}
+.rbtn.fbtn{display:none}
+.empty .rbtn{flex:none;padding:0 18px}
+@media (min-width:901px) and (max-width:1100px){.railtop .rbtn svg{display:none}}
+#rail .body{gap:12px}
+
+#rail .fgroup{gap:10px;padding:12px;border-radius:var(--r-lg);background:var(--s1);box-shadow:var(--e2)}
+#rail .fgroup.solo{padding:8px}
+.gtog{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:8px;width:100%;min-height:42px;padding:4px 6px 4px 8px;border-radius:var(--r-sm);text-align:left;color:var(--ink)}
+.gtog:hover{background:var(--s3)}
+.gtog .gname{font:700 18.5px/24px var(--ui);letter-spacing:-.01em;white-space:nowrap}
+.gtog .gtot{font:700 18.5px/24px var(--ui);font-variant-numeric:tabular-nums}
+.gtog .chev{color:var(--ink);transform:none;transition:transform var(--t-fast) var(--ease)}
+.fgroup.shut .gtog .chev{transform:rotate(-90deg)}
+.gsub,.gnote{padding:0 8px;font:400 13.5px/18px var(--ui);color:var(--ink2)}
+
+/* the star split: how many sources hold three stars, two stars and one star; each is a button */
+.split{display:flex;flex-wrap:wrap;gap:6px}
+#rail .split{padding:0 6px}
+.sp{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:var(--r-full);background:var(--warn-bg);white-space:nowrap;
+  transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.sp span{font:400 13.5px/1 var(--ui);letter-spacing:1.5px;color:var(--star)}
+.sp b{font:700 14px/1 var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
+.sp:hover{box-shadow:var(--e1);transform:translateY(-1px)}
+.sp[aria-pressed="true"]{background:var(--inv);box-shadow:var(--e1)}
+.sp[aria-pressed="true"] span,.sp[aria-pressed="true"] b{color:var(--on-inv)}
+
+/* filter rows: flat tinted rows inside a floating section, one line each, never cut; hover lifts, selected fills */
+.rows,.rows>div{display:flex;flex-direction:column;gap:6px}
+#rail .fopt{min-height:42px;padding:6px 10px;gap:9px;border-radius:12px;white-space:nowrap;box-shadow:none;background:color-mix(in srgb,var(--gdot,var(--pri)) 9%,var(--s1))}
+#rail .fopt:hover{background:color-mix(in srgb,var(--gdot,var(--pri)) 17%,var(--s1));box-shadow:var(--e1);transform:translateY(-1px)}
+#rail .fopt:has(input:checked){background:var(--gbg,var(--pri-c));box-shadow:inset 0 0 0 1.5px var(--gdot,var(--pri));transform:none}
+#rail .fopt:has(input:focus-visible){box-shadow:var(--ring)}
+#rail .fopt input:focus-visible{box-shadow:none}
+#rail .fopt .lab{font:500 14px/18px var(--ui);color:var(--ink)}
+#rail .fopt .cnt{font:600 13px/18px var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+#rail .fopt:has(input:checked) .lab{font-weight:650;color:var(--gfg,var(--on-pri-c))}
+#rail .fopt:has(input:checked) .cnt{font-weight:700;color:var(--gfg,var(--on-pri-c))}
+#rail .fopt:has(input:checked) .sym{background:var(--gdot);color:var(--s1)}
+#rail .fopt:has(input:checked) .sym.star{background:var(--warn);color:var(--s1)}
+.starsf .fopt{--gdot:var(--warn);--gbg:var(--warn-bg);--gfg:var(--warn-fg)}
+.stx{flex:none;display:inline-block;color:var(--star);font-size:15px;letter-spacing:2px}
+.solo .fopt{--gdot:var(--warn);--gbg:var(--warn-bg);--gfg:var(--warn-fg)}
+#rail .solo .fopt .lab{font-weight:650}
+
+/* How Claude changed: a small timeline, oldest at the top; each row gives the half-year and the name in full */
+.eraf .fopt{--gdot:var(--pri);--gbg:var(--pri-c);--gfg:var(--on-pri-c)}
+.eraf .rows{position:relative;gap:2px}
+.eraf .rows::before{content:"";position:absolute;left:16px;top:27px;bottom:27px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--pri) 30%,var(--s1))}
+#rail .fopt.era{min-height:54px;gap:12px;background:none}
+#rail .fopt.era:hover{background:color-mix(in srgb,var(--pri) 10%,var(--s1));box-shadow:none;transform:none}
+#rail .fopt.era:has(input:checked){background:var(--pri-c)}
+#rail .fopt.era input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.node{flex:none;position:relative;z-index:1;width:14px;height:14px;border-radius:50%;background:var(--s1);box-shadow:inset 0 0 0 3px var(--pri)}
+#rail .fopt.era:has(input:checked) .node{background:var(--pri);box-shadow:0 0 0 3px var(--s1),0 0 0 4.5px var(--pri)}
+#rail .fopt.era .lab{display:flex;flex-direction:column;font:600 14px/19px var(--ui)}
+#rail .fopt.era .per{font:700 13px/17px var(--ui);color:var(--pri);font-variant-numeric:tabular-nums}
+#rail .fopt.era:has(input:checked) .per{color:var(--on-pri-c)}
+
+/* ---------- the one callout ---------- */
+#tip{position:fixed;z-index:90;left:0;top:0;width:max-content;max-width:280px;padding:10px 13px 11px;border-radius:12px;background:var(--inv);color:var(--on-inv);
+  font:400 13.5px/19px var(--ui);box-shadow:var(--e4);pointer-events:none}
+#tip b{display:block;font-weight:700;margin-bottom:1px}
+#tip span{display:block}
+#tip::before{content:"";position:absolute;width:10px;height:10px;background:var(--inv);transform:rotate(45deg)}
+#tip[data-side="right"]::before{left:-4px;top:calc(var(--ay) - 5px)}
+#tip[data-side="below"]::before{top:-4px;left:calc(var(--ax) - 5px)}
+#tip[data-side="above"]::before{bottom:-4px;left:calc(var(--ax) - 5px)}
+
+/* ---------- results ---------- */
+/* the count and the sort control stay in view above the sections */
+.rhead{position:sticky;top:-6px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:-6px -14px 0;padding:8px 14px 12px;background:var(--canvas)}
+.count{font:400 15px/22px var(--ui);color:var(--ink)}
+.count b{font-weight:700;font-variant-numeric:tabular-nums}
+.count span{color:var(--ink);font-weight:650}
+.sortw{display:flex;align-items:center;gap:10px}
+.sortl{font:650 14px/1 var(--ui);color:var(--ink)}
+.sseg{display:flex;gap:2px;padding:3px;border-radius:var(--r-full);background:var(--s2);box-shadow:var(--e-in)}
+.sseg button{min-height:36px;padding:0 16px;border-radius:var(--r-full);font:600 13.5px/1 var(--ui);color:var(--ink);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.sseg button:hover{background:var(--s4)}
+.sseg button[aria-pressed="true"]{background:var(--inv);color:var(--on-inv);box-shadow:var(--e1)}
+
+/* results are never one flat list: named sections, each with its numbers and its own grid */
+#list{display:flex;flex-direction:column;gap:34px;padding-top:6px}
+.sect{display:flex;flex-direction:column;gap:14px;scroll-margin-top:calc(var(--strip-h) + 10px)}
+.sh2{display:flex;flex-direction:column;gap:4px;padding:0 2px}
+.shtop{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.shtop h2{min-width:0}
+.shtop .sym{width:32px;height:32px;border-radius:10px}
+.shtop .sym svg{width:19px;height:19px}
+.sh2 h2{font:700 22px/28px var(--ui);letter-spacing:-.015em;color:var(--ink)}
+.sh2 .scnt{font-weight:600;letter-spacing:-.01em;color:var(--ink2);font-variant-numeric:tabular-nums;margin-left:8px;white-space:nowrap}
+.sh2 .why{font:400 14.5px/21px var(--ui);color:var(--ink2)}
+
+/* cards: the cover fills the top edge to edge; the part's colour tints the card and its symbol sits on the label */
+#list .card{padding:0 0 14px;gap:10px}
+#list .card .fav{top:10px;right:10px;width:40px;height:40px}
+#list .card .prow{min-height:28px;margin-top:2px;gap:10px}
+#list .card .pill{gap:7px;height:28px;padding:0 12px 0 3px;background:var(--sr);color:var(--ink);font:650 13px/1 var(--ui);box-shadow:var(--e1)}
+#list .card .pill .sym{width:22px;height:22px;border-radius:50%}
+#list .card .pill .sym svg{width:13px;height:13px}
+#list .card .toptag{margin-left:auto;font:600 13px/18px var(--ui);color:var(--ink2);white-space:nowrap}
+#list .card a.hit{gap:6px;margin-inline:14px}
+#list .card h2{display:block;overflow:visible;font:600 16.5px/22px var(--ui);overflow-wrap:anywhere}
+#list .card p{display:block;overflow:visible;font:400 14px/21px var(--ui);color:var(--ink2)}
+#list .card .foot{display:flex;align-items:center;gap:10px;min-height:20px;padding:2px 0 0;overflow:visible;white-space:normal;font:500 13px/18px var(--ui);color:var(--ink)}
+.rst{color:var(--star);font-size:15px;letter-spacing:2px;line-height:18px}
+.nr{color:var(--ink2)}
+.when{margin-left:auto;font-weight:600;color:var(--ink);white-space:nowrap}
+
+.morerow{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.showmore,.showall{min-height:40px;padding:0 18px;border-radius:var(--r-full);font:650 13.5px/1 var(--ui);box-shadow:var(--e1);transition:box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.showmore{background:var(--pri);color:var(--on-pri)}
+.showall{background:var(--s1);color:var(--ink)}
+.showmore:hover,.showall:hover{box-shadow:var(--e3);transform:translateY(-1px)}
+.prog{font:400 14px/20px var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:28px 2px;font:400 16px/24px var(--ui);color:var(--ink)}
+
+/* the note about the ratings: one plain line at the very bottom of the page */
+.pagefoot{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;margin:0 auto;min-height:var(--foot-h);padding:0 2px;font:400 13px/18px var(--ui);color:var(--ink2)}
+.pagefoot a{flex:none;font-weight:650;color:var(--pri);text-decoration:none;white-space:nowrap}
+.pagefoot a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:901px){.pagefoot p{white-space:nowrap}}
+
+/* ---------- narrow screens: one column; the panel folds behind a Filters button ---------- */
+@media (max-width:900px){
+  body[data-view="browse"]{padding-bottom:0}
+  #rail{padding:0;margin:0;overflow:visible}
+  .rbtn.fbtn{display:inline-flex;flex:1 1 100%;justify-content:space-between;min-height:46px;padding:0 18px;font-size:15px}
+  .rbtn.fbtn svg{transition:transform var(--t-fast) var(--ease)}
+  #rail.open .rbtn.fbtn svg{transform:rotate(180deg)}
+  #rail:not(.open) .railtop .rbtn:not(.fbtn),#rail:not(.open) .body{display:none}
+  .rhead{position:static;margin:0;padding:0 0 4px;flex-direction:column;align-items:stretch;gap:10px}
+  .sortw{gap:10px}
+  .sseg{flex:1}
+  .sseg button{flex:1 1 0;padding:0 6px;min-height:44px}
+  .sp{height:40px;padding:0 14px}
+  .gtog{min-height:46px}
+  #list{gap:28px;padding-top:0}
+  .sh2 h2{font-size:20px;line-height:26px;flex:1 1 0}
+  .shtop{align-items:flex-start}
+  .shtop .split{flex:1 1 100%}
+  .pagefoot{flex-direction:column;align-items:flex-start;padding:26px 2px 28px}
+}
+
+/* 3 Dec: covers on every card, soft 3D objects, one per part, at the library's 2:1 shape */
+.card{padding-top:0;overflow:hidden}
+.card .cov{display:block;margin:0!important;aspect-ratio:2/1;overflow:hidden;background:var(--s2)}
+.card .cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--t-slow) var(--ease-out)}
+.card:hover .cov img{transform:scale(1.04)}
+.card .fav{top:10px;right:10px}
+@media (prefers-reduced-motion:reduce){.card .cov img{transition:none}}
+
+/* ---------- 3 Dec, second pass ---------- */
+/* between 901 and 1100 wide the panel is 304 wide, so its headings step down one size and never reach their number */
+@media (min-width:901px) and (max-width:1100px){.gtog{gap:6px;padding:4px 4px 4px 6px}.gtog .gname,.gtog .gtot{font-size:17px;line-height:22px}}
+/* an ecosystem that is the filter in use shows it on its own section: an outline and a filled heading */
+#rail .fgroup.ecof.on{box-shadow:var(--e2),inset 0 0 0 2px var(--pri)}
+#rail .fgroup.ecof.on .gtog{background:var(--pri-c);color:var(--on-pri-c)}
+#rail .fgroup.ecof.on .gtog .chev{color:var(--on-pri-c)}
+.all .fopt{--gdot:var(--pri);--gbg:var(--pri-c);--gfg:var(--on-pri-c)}
+#rail .fopt.allrow .lab{font-weight:650}
+.gnote{font:400 14px/20px var(--ui);color:var(--ink)}
+/* the Stars rows say in words what each level means, so a phone reader needs no callout */
+#rail .fopt.star{min-height:56px;align-items:center}
+#rail .fopt.star .lab{display:block}
+.two b{display:flex;align-items:center;gap:8px}
+.two{display:flex;flex-direction:column;min-width:0}
+.two b{font:650 14.5px/19px var(--ui);color:var(--ink)}
+.two span{font:400 13px/17px var(--ui);color:var(--ink2)}
+#rail .fopt.star:has(input:checked) .two b,#rail .fopt.star:has(input:checked) .two span{color:var(--gfg)}
+
+/* covers in the default style: one soft 3D object on a ground mixed from the part's colour, so both themes get their own ground */
+.card .cov.obj{position:relative;--halo:rgba(255,255,255,.78);--ca:9%;--cb:30%;--drop:rgba(20,28,60,.30);
+  background:radial-gradient(closest-side at 50% 50%,var(--halo) 0,transparent 100%),linear-gradient(180deg,color-mix(in srgb,var(--gdot) var(--ca),var(--s1)),color-mix(in srgb,var(--gdot) var(--cb),var(--s1)))}
+.card .cov.obj img{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;padding:5.5% 0;object-fit:contain;filter:drop-shadow(0 10px 9px var(--drop))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card .cov.obj{--halo:color-mix(in srgb,var(--gdot) 36%,transparent);--ca:20%;--cb:9%;--drop:rgba(0,0,0,.55)}}
+:root[data-theme="dark"] .card .cov.obj{--halo:color-mix(in srgb,var(--gdot) 36%,transparent);--ca:20%;--cb:9%;--drop:rgba(0,0,0,.55)}
+
+/* phones: a search box above the Filters button (the strip has none there), and a bar that stays at the bottom of the open panel */
+.msearch,.showres{display:none}
+@media (max-width:640px){
+  .msearch{display:flex;flex:1 1 100%}
+  .msearch input{width:100%;min-height:46px;padding:0 18px;border:0;border-radius:var(--r-full);background:var(--s2);color:var(--ink);font:400 16px/20px var(--ui);box-shadow:var(--e-in)}
+  .msearch input::placeholder{color:var(--ink2)}
+}
+@media (max-width:900px){
+  #rail.open .showres{display:block;position:sticky;bottom:12px;z-index:5;width:100%;min-height:50px;border-radius:var(--r-full);background:var(--pri);color:var(--on-pri);font:700 15.5px/1 var(--ui);box-shadow:var(--e3)}
+  .pagefoot p{white-space:normal}
+}
+
+/* 3 Dec: cards return to the benchmark's look: a clear tint of the part's colour, the navy label, a full-bleed photograph */
+#list .card{background:color-mix(in srgb,var(--gdot) 16%,var(--s0));box-shadow:var(--e3)}
+#list .card:hover{box-shadow:var(--e5);transform:translateY(-6px)}
+#list .card .pill{background:var(--pri);color:var(--on-pri);padding:0 12px;height:26px;font:600 12.5px/16px var(--ui)}
+#list .card .pill .sym{display:none}
+#list .card h2{font:600 17px/23px var(--ui);letter-spacing:-.01em;color:var(--ink)}
+#list .card .cov{aspect-ratio:2/1;background:var(--s2)}
+#list .card .cov img{position:static;width:100%;height:100%;padding:0;object-fit:cover;filter:none}
+
+/* 4 Dec: sorting is one menu with five plain choices; no gap between the count row and the first section */
+.sortw{position:relative}
+.sortbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px 0 16px;border-radius:14px;background:var(--s1);box-shadow:var(--e2);color:var(--ink);cursor:pointer}
+.sortbtn .sortl{font:500 14px/1 var(--ui);color:var(--ink2)}
+.sortbtn b{font:700 14.5px/1 var(--ui)}
+.sortbtn:hover,.sortbtn[aria-expanded="true"]{box-shadow:var(--e3)}
+.sortbtn[aria-expanded="true"] .ddc{transform:rotate(180deg)}
+.sseg.sortmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:flex;flex-direction:column;gap:2px;width:290px;padding:8px;border-radius:18px;background:var(--s1);box-shadow:var(--e5)}
+.sseg.sortmenu[hidden]{display:none}
+.sseg.sortmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;padding:8px 12px;border-radius:12px;text-align:left;white-space:normal;flex:none}
+.sseg.sortmenu button b{font:650 15px/20px var(--ui);color:var(--ink)}
+.sseg.sortmenu button span{font:400 13px/18px var(--ui);color:var(--ink2)}
+.sseg.sortmenu button:hover{background:var(--s3)}
+.sseg.sortmenu button[aria-pressed="true"]{background:var(--inv);box-shadow:none}
+.sseg.sortmenu button[aria-pressed="true"] b,.sseg.sortmenu button[aria-pressed="true"] span{color:var(--on-inv)}
+.rhead{padding-bottom:4px}
+@media (max-width:900px){.sortbtn{width:100%;justify-content:space-between}.sseg.sortmenu{left:0;right:0;width:auto}}
+
+/* 4 Dec b: sort on the left, then three star pills; stars sit on the picture; clearer text on every card */
+.rhead{justify-content:flex-start;gap:10px 12px}
+.count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sseg.sortmenu{left:0;right:auto}
+.spills{display:flex;gap:10px;flex-wrap:wrap}
+.spill{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:14px;background:var(--s1);box-shadow:var(--e2);color:var(--ink);cursor:pointer;transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.spill:hover{transform:translateY(-2px);box-shadow:var(--e3)}
+.spill .stx{color:var(--star,#b97a00);font-size:16px;letter-spacing:2px}
+.spill b{font:650 14.5px/1 var(--ui)}
+.spill i{font:600 13.5px/1 var(--ui);font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums}
+.spill[aria-pressed="true"]{background:#17181c;color:#fff;box-shadow:var(--e3)}
+.spill[aria-pressed="true"] .stx{color:#ffd470}.spill[aria-pressed="true"] i{color:#e3e5e8}
+.spill[aria-pressed="true"]::after{content:"×";margin-left:2px;font:700 17px/1 var(--ui)}
+#list .card{position:relative}
+#list .card .cst{position:absolute;left:12px;top:12px;z-index:2;padding:5px 11px;border-radius:999px;background:rgba(14,15,19,.86);color:#ffd470;font-size:17px;line-height:20px;letter-spacing:3px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+#list .card h2{font:700 18px/24px var(--ui);color:var(--ink)}
+#list .card .hit p{font:400 15px/22px var(--ui);color:var(--ink)}
+#list .card .toptag{padding:4px 11px;border-radius:999px;background:var(--s0);box-shadow:var(--e1);font:650 12.5px/16px var(--ui);color:var(--ink)}
+#list .card .rst{font-size:19px;letter-spacing:3px}
+#list .card .when,#list .card .nr{font:600 13.5px/18px var(--ui);color:var(--ink)}
+.split button{box-shadow:var(--e2);cursor:pointer;transition:transform var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.split button:hover{transform:translateY(-2px);box-shadow:var(--e3)}
+@media (max-width:900px){.spills{gap:8px}.spill b{display:none}}
+
+/* 4 Dec d: boxes three levels deep. A box is a coloured row: picture, name and one factual line, then the two figures on the right. */
+.crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.crumb button{min-height:36px;padding:0 14px;border-radius:12px;background:var(--s1);box-shadow:var(--e1);font:650 14.5px/1 var(--ui);color:var(--ink);cursor:pointer}
+.crumb button:hover{box-shadow:var(--e2)}
+.crumb button[aria-current="true"]{background:#17181c;color:#fff;cursor:default}
+.crumb i{font:700 16px/1 var(--ui);font-style:normal;color:var(--ink2)}
+.lvl{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.lh{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;padding:0 2px}
+.lh h2{font:700 24px/30px var(--ui);letter-spacing:-.015em;color:var(--ink)}
+.lh p{font:400 15px/22px var(--ui);color:var(--ink2)}
+.lh .lhn{margin-left:auto;font:650 15px/22px var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
+.lh .sym{align-self:center}
+.figs{display:inline-flex;gap:12px;font:700 15px/22px var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
+.figs span{display:inline-flex;gap:6px;align-items:baseline}
+.figs i{font-style:normal;color:var(--star,#b97a00);letter-spacing:2px}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{display:grid;grid-template-columns:132px minmax(0,1fr) auto auto;align-items:center;gap:0 16px;min-height:96px;padding:0 20px 0 0;border-radius:var(--r-lg);overflow:hidden;text-align:left;cursor:pointer;
+  background:color-mix(in srgb,var(--gdot) 20%,var(--s0));box-shadow:inset 5px 0 0 var(--gdot),var(--e3);color:var(--ink);transition:transform var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out)}
+.box:hover{transform:translateY(-5px);box-shadow:inset 5px 0 0 var(--gdot),var(--e5)}
+.box img{width:132px;height:100%;min-height:96px;object-fit:cover;display:block}
+.box .bt{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 0}
+.box .bt b{font:700 19px/24px var(--ui);letter-spacing:-.01em}
+.box .bt span{font:400 14.5px/20px var(--ui);color:var(--ink)}
+.box .bn,.box .bs{display:flex;flex-direction:column;align-items:flex-end;font:500 13px/17px var(--ui);color:var(--ink2);white-space:nowrap}
+.box .bn b,.box .bs b{font:700 20px/25px var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
+.box .bs b{color:var(--warn-fg);background:var(--warn-bg);padding:0 9px;border-radius:999px;font-size:16px}
+#list .card .cst{font-size:22px;line-height:24px;padding:6px 13px;letter-spacing:4px}
+#list .card .rst{font-size:24px;letter-spacing:4px;line-height:26px}
+@media (max-width:1100px){.boxes{grid-template-columns:1fr}}
+@media (max-width:640px){.box{grid-template-columns:84px minmax(0,1fr) auto;padding-right:12px;gap:0 10px}.box img{width:84px}.box .bn{display:none}.box .bt b{font-size:17px}.lh .lhn{margin-left:0}}
+@media (min-width:1250px){.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 4 Dec e: no wasted height. Level one is three columns on one screen; quick filters are raised, lightly filled pills that look nothing like
+   the sort control; star counts stand out; a three-circle picture heads the panel. */
+.rhead{gap:8px 10px;padding:6px 14px 8px}
+#list{display:block}
+.crumb{margin:0 0 8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lvl{margin-bottom:14px;gap:8px}
+.cols .lvl{margin:0;padding:12px;border-radius:var(--r-xl);background:var(--s1);box-shadow:var(--e2)}
+.cols .lh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.cols .lh h2{font-size:21px;line-height:26px}
+.cols .lh p{grid-column:1;font-size:13.5px;line-height:18px}
+.cols .lh .lhn{grid-column:2;grid-row:1;margin:0;justify-self:end;font-size:14px}
+.cols .lh .figs{grid-column:2;grid-row:2;justify-self:end}
+.cols .boxes{grid-template-columns:1fr;gap:9px}
+.cols .box{grid-template-columns:76px minmax(0,1fr) auto;min-height:74px;padding-right:12px;gap:0 12px}
+.cols .box img{width:76px;min-height:74px}
+.cols .box .bt{padding:6px 0;gap:1px}
+.cols .box .bt b{font-size:17px;line-height:22px}
+.cols .box .bt span{font-size:13px;line-height:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cols .box .bn{grid-column:3;grid-row:1;align-self:end;flex-direction:row;gap:5px;align-items:baseline}
+.cols .box .bs{grid-column:3;grid-row:2;align-self:start;flex-direction:row;gap:5px;align-items:baseline}
+.cols .box{grid-template-rows:1fr 1fr}
+.cols .box img{grid-row:1/3}.cols .box .bt{grid-row:1/3}
+.cols .box .bn b{font-size:17px;line-height:22px}.cols .box .bs b{font-size:14.5px;line-height:21px}
+.figs{gap:8px}
+.figs span{padding:3px 11px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#ffd470);color:#3a2800;font:700 15.5px/22px var(--ui);box-shadow:0 1px 0 #c99a2e,0 4px 8px -2px rgba(160,110,0,.35)}
+.figs i{color:#7a4f00;font-size:16px}
+/* sort: a quiet outlined control */
+.sortbtn{background:none;box-shadow:inset 0 0 0 1.5px var(--line2,#c9cdd3);min-height:40px;border-radius:10px}
+.sortbtn:hover,.sortbtn[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* quick filters: raised, lightly filled, one tone each */
+.spill{--pf:#fff3d1;--pe:#d9a300;min-height:42px;border-radius:999px;padding:0 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--pf) 70%,#fff),var(--pf));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px color-mix(in srgb,var(--pe) 55%,transparent),0 2px 0 color-mix(in srgb,var(--pe) 70%,#000 10%),0 8px 14px -5px color-mix(in srgb,var(--pe) 60%,transparent)}
+.spill:hover{transform:translateY(-2px)}
+.spill.lv{--pf:#d9f2e3;--pe:#2f8f5b}.spill.pp{--pf:#e6defa;--pe:#7a5cc7}.spill.qr{--pf:#d6ecfa;--pe:#2f86bd}.spill.mo{--pf:#ffe0d2;--pe:#e2632f}
+.spill b{font-weight:700;color:#17181c}.spill i{color:#3c4043;font-weight:650}
+.spill .stx{color:#8a5a00;font-size:17px}
+.spill[aria-pressed="true"]{background:linear-gradient(180deg,#2c2e34,#17181c);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px var(--pe),0 2px 0 #000,0 8px 16px -5px rgba(0,0,0,.5)}
+.spill[aria-pressed="true"] b,.spill[aria-pressed="true"] i{color:#fff}
+/* the picture at the top of the panel */
+.fgroup.viz{padding:12px 12px 10px}
+.fgroup.viz h3{font:700 14.5px/20px var(--ui);color:var(--ink);margin-bottom:6px}
+.vzs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:end}
+.vz{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.vz span{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--vc) 55%,#fff),var(--vc));color:#17181c;font:700 13.5px/1 var(--ui);font-variant-numeric:tabular-nums;box-shadow:0 4px 10px -3px color-mix(in srgb,var(--vc) 70%,#000 20%)}
+.vz em{font:600 12.5px/16px var(--ui);font-style:normal;color:var(--ink);text-align:center}
+.v-stars{--vc:#ffd470}.v-level{--vc:#8fd3ab}.v-pop{--vc:#b9a4ec}.v-read{--vc:#8cc8ee}
+.vz:nth-child(2) span{opacity:.88}.vz:nth-child(3) span{opacity:.76}
+@media (max-width:1250px){.cols{grid-template-columns:1fr}}
+/* fixes after looking: round circles, a two-line column head, figures that never touch the name */
+.fgroup.viz{flex:none;overflow:visible}
+.vzs{align-items:end;min-height:96px}
+.vz span{flex:none;aspect-ratio:1}
+.cols .lh{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+.cols .lh p{display:none}
+.cols .lh h2{white-space:nowrap;font-size:20px}
+.cols .lh .lhn{grid-column:2;grid-row:1}
+.cols .lh .figs{grid-column:1/-1;grid-row:2;justify-self:start}
+.cols .box{grid-template-columns:72px minmax(0,1fr) auto;gap:0 10px;padding-right:10px}
+.cols .box img{width:72px}
+.cols .box .bt b{font-size:16px;line-height:21px}
+.cols .box .bn,.cols .box .bs{font-size:12.5px}
+.cols .box .bs{font-size:0}
+.cols .box .bs b{font-size:14px}
+
+/* 4 Dec f: sort and pills share one line and one calm style; the path heads every view; level two is picture-led cards, one soft tone each;
+   a card's colour says its star level; the picture in the panel is a slider. */
+.rhead{flex-wrap:wrap;align-items:center;gap:8px 9px}
+.spills{gap:9px;flex:1 1 auto}
+.spill,.spill.lv,.spill.pp,.spill.qr,.spill.mo{min-height:40px;padding:0 13px;gap:7px;border-radius:12px;background:var(--s0);
+  box-shadow:inset 0 0 0 1.5px var(--line2,#c9cdd3),0 2px 0 var(--line2,#c9cdd3),0 8px 14px -6px rgba(12,18,40,.28)}
+.spill:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--ink2),0 2px 0 var(--ink2),0 10px 18px -6px rgba(12,18,40,.34)}
+.spill b{font:650 14px/1 var(--ui);color:var(--ink)}.spill i{font:600 13.5px/1 var(--ui);color:var(--ink2)}
+.spill .stx{color:#a86f00;font-size:17px;letter-spacing:2px}
+.spill[aria-pressed="true"]{background:#17181c;box-shadow:inset 0 0 0 1.5px #17181c,0 2px 0 #000,0 8px 14px -6px rgba(0,0,0,.5)}
+.spill[aria-pressed="true"] .stx{color:#ffd470}
+.sortbtn{min-height:40px;border-radius:12px;padding:0 12px 0 14px}
+.crumb{margin:6px 0 12px;padding:0}
+.crumb button{min-height:38px;border-radius:12px;font-size:15px}
+/* level two */
+.sboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sbox{display:flex;flex-direction:column;text-align:left;border-radius:var(--r-lg);overflow:hidden;cursor:pointer;color:var(--ink);
+  background:color-mix(in srgb,var(--gdot) 13%,var(--s0));box-shadow:var(--e3);transition:transform var(--t-base) var(--ease-out),box-shadow var(--t-base) var(--ease-out)}
+.sbox:hover{transform:translateY(-6px);box-shadow:var(--e5)}
+.sbox img{width:100%;aspect-ratio:16/6;object-fit:cover;display:block}
+.sbox .sbt{display:flex;flex-direction:column;gap:5px;padding:14px 16px 10px;flex:1}
+.sbox .sbt b{font:700 19px/25px var(--ui);letter-spacing:-.01em}
+.sbox .sbt span{font:400 15.5px/23px var(--ui);color:var(--ink)}
+.sbox .sbf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 14px;border-top:0}
+.sbox .sbn{font:500 14.5px/20px var(--ui);color:var(--ink2)}
+.sbox .sbn b{font:700 19px/22px var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
+.lvl .lh{padding:2px 2px 4px}
+/* a card's colour says its star level */
+#list .card.s3{background:color-mix(in srgb,#e0a400 20%,var(--s0))}
+#list .card.s2{background:color-mix(in srgb,#3f9d6b 13%,var(--s0))}
+#list .card.s1{background:color-mix(in srgb,#5a86d8 10%,var(--s0))}
+#list .card.s0{background:var(--s1)}
+/* the slider at the top of the panel */
+.vhead{display:flex;align-items:center;gap:6px}
+.vhead h3{flex:1;margin:0}
+.varr{width:30px;height:30px;border-radius:10px;background:var(--s0);box-shadow:inset 0 0 0 1.5px var(--line2,#c9cdd3),0 2px 0 var(--line2,#c9cdd3);font:700 18px/1 var(--ui);color:var(--ink);cursor:pointer}
+.varr:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 2px 0 var(--ink)}
+.vpips{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.vpips i{width:7px;height:7px;border-radius:50%;background:var(--line2,#c9cdd3)}
+.vpips i.on{width:18px;border-radius:4px;background:var(--ink)}
+@media (max-width:1100px){.sboxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sboxes{grid-template-columns:1fr}}
+
+/* 6 Dec: the same premium pattern as Home. Level one sits on charcoal bands with floating boxes; star counts are quiet
+   ivory; the three panel buttons show a state; the path takes no room at the top level. */
+.figs span{padding:3px 11px;border-radius:999px;background:#f6efdf;color:#4a3d1c;font:650 14.5px/22px var(--ui);box-shadow:inset 0 0 0 1px rgba(150,110,30,.2)}
+.figs i{color:#b98a2e;font-size:14px;letter-spacing:1.5px}
+.box .bs b,.cols .box .bs b{background:rgba(255,255,255,.72);color:#4a3d1c;box-shadow:inset 0 0 0 1px rgba(150,110,30,.18);font-weight:650}
+.cols .lvl{padding:14px;border-radius:24px;background:linear-gradient(180deg,#1c1d22,#111215);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 22px 44px -20px rgba(10,12,20,.55),0 2px 6px rgba(10,12,20,.25)}
+.cols .lh{padding:4px 6px 8px}
+.cols .lh h2,.cols .lh h2 *{color:#fff}
+.cols .lh .lhn{color:#e3e5e8}
+.cols .lh .figs span{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(233,196,106,.4)}
+.cols .lh .figs i{color:#e9c46a}
+.cols .box{box-shadow:0 1px 0 rgba(255,255,255,.12),0 10px 20px -10px rgba(0,0,0,.7);background:color-mix(in srgb,var(--gdot) 20%,#fff)}
+.cols .box:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.12),0 20px 30px -12px rgba(0,0,0,.8)}
+.cols .box .bt b{color:#17181c}.cols .box .bt span{color:#2c2e33}.cols .box .bn{color:#3c4043}.cols .box .bn b{color:#17181c}
+/* level two and three: deeper, softer lift */
+.sbox{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 28px -14px rgba(12,18,40,.34),0 2px 5px rgba(12,18,40,.08)}
+.sbox:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 26px 40px -16px rgba(12,18,40,.42),0 3px 8px rgba(12,18,40,.1)}
+#list .card{border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 28px -14px rgba(12,18,40,.34),0 2px 5px rgba(12,18,40,.08)}
+#list .card:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 26px 40px -16px rgba(12,18,40,.42),0 3px 8px rgba(12,18,40,.1)}
+#list .card .cst{background:rgba(14,15,19,.62);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#f3d27a}
+/* Expand, Collapse, Clear: the filled one is the state the panel is in */
+.rbtn,.rbtn[aria-disabled="true"]{background:var(--s0);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink2) 45%,transparent),0 4px 10px -6px rgba(12,18,40,.3);cursor:pointer}
+.rbtn.on{background:#17181c;color:#fff;box-shadow:0 6px 12px -6px rgba(0,0,0,.5);cursor:default}
+.rbtn.on:hover{transform:none}
+@media (max-width:1250px){.cols .lvl{padding:12px}}
+.rbtn.on{background:var(--inv);color:var(--on-inv)}
+
+/* 6 Dec b: the panel is filters only, as in the Broking and Wealth Library: a title, a quiet "Clear all", then the groups */
+.railtop{align-items:center;padding:2px 6px 0}
+.railtop .rt{font:700 20px/26px var(--ui);letter-spacing:-.01em;color:var(--ink)}
+.clr{margin-left:auto;min-height:36px;padding:0 4px;background:none;font:700 15px/1 var(--ui);color:var(--pri);cursor:pointer}
+.clr:hover{text-decoration:underline;text-underline-offset:4px}
+.clr[hidden]{display:none}
+@media (max-width:900px){.railtop .rt{display:none}#rail:not(.open) .clr{display:none}}
+
+/* 6 Dec c: the same raised graphite slab as Home */
+.cols .lvl{border-radius:26px;background:radial-gradient(120% 90% at 12% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(180deg,#2b2d34,#1a1b20 55%,#141518);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.5),0 3px 0 #08090b,0 30px 50px -22px rgba(10,12,24,.6),0 12px 20px -12px rgba(10,12,24,.4);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s cubic-bezier(.2,.8,.2,1)}
+.cols .lvl:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 -2px 0 rgba(0,0,0,.5),0 3px 0 #08090b,0 44px 64px -24px rgba(10,12,24,.66),0 18px 26px -14px rgba(10,12,24,.45)}
+@media (prefers-reduced-motion:reduce){.cols .lvl{transition:none}.cols .lvl:hover{transform:none}}
+
+/* 6 Dec d: THE COLOUR RULES, as tokens, for both pages and both themes.
+   1. A slab (the dark raised section) is dark in light and in dark theme.
+   2. Whatever sits on a slab is light: cards are white, pills are ivory or white with dark text. Never dark on dark.
+   3. A panel inside a slab (card in card) is a clearly lighter graphite than the slab, with its own rim.
+   4. In dark theme, page surfaces step up in lightness (page, panel, card) and the quick pills turn light. */
+:root{--slab-panel:#3b3e48;--slab-panel-rim:rgba(255,255,255,.22);--on-slab-pill:#f6efdf;--on-slab-pill-ink:#3a2f12;--on-slab-btn:#ffffff;--on-slab-btn-ink:#17181c;
+  --pill-bg:var(--s0);--pill-ink:var(--ink);--pill-sub:var(--ink2);--pill-on-bg:#17181c;--pill-on-ink:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#232733;--rail:#191c25;--pill-bg:#eceef3;--pill-ink:#17181c;--pill-sub:#3c4457;--pill-on-bg:#ff9466;--pill-on-ink:#2a0d02}}
+:root[data-theme="dark"]{--s1:#232733;--rail:#191c25;--pill-bg:#eceef3;--pill-ink:#17181c;--pill-sub:#3c4457;--pill-on-bg:#ff9466;--pill-on-ink:#2a0d02}
+.band,.picksec,.cols .lvl,.stat:not(.all){--s1:#ffffff;--s0:#ffffff;--s2:#f1f3f7;--ink:#17181c;--ink2:#3c4457;--ink3:#596175;--warn-bg:#f6efdf;--warn-fg:#3a2f12}
+.spill,.spill.lv,.spill.pp,.spill.qr,.spill.mo{background:var(--pill-bg)}
+.spill b{color:var(--pill-ink)}.spill i{color:var(--pill-sub)}
+.spill[aria-pressed="true"]{background:var(--pill-on-bg);box-shadow:0 2px 0 rgba(0,0,0,.6),0 8px 14px -6px rgba(0,0,0,.5)}
+.spill[aria-pressed="true"] b,.spill[aria-pressed="true"] i,.spill[aria-pressed="true"]::after{color:var(--pill-on-ink)}
+.spill[aria-pressed="true"] .stx{color:var(--pill-on-ink)}
+.sortbtn{background:var(--pill-bg);color:var(--pill-ink)}.sortbtn .sortl{color:var(--pill-sub)}
+.cols .lh .figs span{background:var(--on-slab-pill);color:var(--on-slab-pill-ink);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.cols .lh .figs i{color:#9a6a0c}
+.railtop{padding:0 6px}.clr{min-height:30px}
+
+/* 6 Dec e: a section of cards is a crafted unit: clear air above it, and a heading bar in the part's own soft tone that
+   holds the symbol, the name, the count, the stars and the one-line purpose on a single row */
+#list .sect{gap:16px}
+#list .sect + .sect{margin-top:34px}
+#list .sh2{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 18px;border-radius:18px;background:color-mix(in srgb,var(--gdot,#7a8298) 11%,var(--s1));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px -14px rgba(12,18,40,.35),0 1px 3px rgba(12,18,40,.08)}
+#list .sh2 .shtop{gap:8px 14px;flex:none}
+#list .sh2 h2{font-size:21px;line-height:28px;display:flex;align-items:center;gap:12px}
+#list .sh2 .scnt{margin:0;padding:2px 11px;border-radius:999px;background:var(--s1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink2) 28%,transparent);font:650 14px/22px var(--ui);color:var(--ink)}
+#list .sh2 .why{flex:1 1 260px;font-size:15px;line-height:22px;color:var(--ink2)}
+#list .crumb + .sect{margin-top:4px}
+
+/* 6 Dec f: speed. A hover moves a card but never redraws its shadow; the big slabs do not move; no blur filters. */
+.band,.picksec,.cols .lvl{transition:none}
+.band:hover,.picksec:hover{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.5),0 3px 0 #08090b,0 30px 50px -22px rgba(10,12,24,.6),0 12px 20px -12px rgba(10,12,24,.4)}
+.cols .lvl:hover{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.5),0 3px 0 #08090b,0 30px 50px -22px rgba(10,12,24,.6),0 12px 20px -12px rgba(10,12,24,.4)}
+.box,.sbox,#list .card,.part,.era .ec,.shelf .lead,.stat,.feature,.spill{transition:transform .16s ease-out !important}
+.cols .box:hover{box-shadow:0 1px 0 rgba(255,255,255,.12),0 10px 20px -10px rgba(0,0,0,.7)}
+.sbox:hover,#list .card:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 28px -14px rgba(12,18,40,.34),0 2px 5px rgba(12,18,40,.08)}
+#list .card .cst{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,15,19,.8)}
+.card:hover .cov img{transform:none}
+
+/* 6 Dec g: the star badge on a picture is a solid raised chip, readable on any photograph; the card text no longer repeats the stars */
+#list .card .cst{left:12px;top:12px;padding:6px 13px;border-radius:999px;background:linear-gradient(180deg,#2e3037,#121316);color:#ffd257;font-size:21px;line-height:24px;letter-spacing:3px;text-shadow:0 1px 0 rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 2px #fff,0 2px 0 2px rgba(0,0,0,.35),0 10px 16px -4px rgba(0,0,0,.55)}
+#list .card .foot{justify-content:flex-end}
+#list .card .foot .nr{margin-right:auto}
+
+/* 6 Dec h: every source card can be shared: the button copies the link to the original and says so */
+#list .card .shr{position:absolute;top:10px;right:58px;z-index:2;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#17181c;box-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 14px -4px rgba(0,0,0,.45);cursor:pointer;transition:transform .16s ease-out}
+#list .card .shr:hover{transform:translateY(-2px)}
+#list .card .shr.ok{background:#17181c;color:#3ecf8e}
+#list .card .shr.ok::after{content:"Link copied";position:absolute;top:46px;right:0;padding:6px 11px;border-radius:10px;background:#17181c;color:#fff;font:650 13px/18px var(--ui);white-space:nowrap;box-shadow:0 8px 16px -4px rgba(0,0,0,.5)}

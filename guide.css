@@ -1,0 +1,524 @@
+/* The Starred Guide to Claude. One screen: thin title row, one timeline, two halves.
+   White page, toned panels, cards that lift, soft ink, one navy action, amber only for stars. */
+:root{
+  --page:#ffffff; --panel:#f3f5fa; --card:#ffffff; --bar:#202124; --bar-ink:#ffffff;
+  --ink:#30343f; --ink2:#454953; --ink3:#5a5d67; --action:#1d2b6b; --on-action:#ffffff; --star:#a86a00; --link:#1558d6; --o1:#fbe6dc; --o2:#f5cdb9; --o3:#edb195; --o4:#e39470; --o5:#b8502c; --o6:#96391a; --brand:#c2552d; --t1:#dbe2f3; --t2:#c5d0ec; --t3:#aebde3; --t4:#93a6d8; --t5:#3f518f; --t6:#1d2b6b;
+  --c1:#eceef5; --c1k:#3d4660; --c2:#e6f4f1; --c2k:#0a625d; --c3:#e8f0fc; --c3k:#1c4f97;
+  --e1:0 1px 2px rgba(18,26,56,.12),0 0 12px rgba(18,26,56,.08),0 6px 14px -6px rgba(18,26,56,.18);
+  --e2:0 1px 3px rgba(18,26,56,.14),0 0 18px rgba(18,26,56,.12),0 12px 26px -6px rgba(18,26,56,.22);
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --page:#13151b; --panel:#1a1d25; --card:#232733; --bar:#0c0d11; --bar-ink:#eef0f6;
+  --ink:#eef0f6; --ink2:#d3d7e2; --ink3:#b4bacb; --action:#b9c5f5; --on-action:#141926; --star:#f2c14e; --link:#8ab4ff; --o1:#4a2c1f; --o2:#5e3524; --o3:#77412a; --o4:#935032; --o5:#c96442; --o6:#e08a66; --brand:#e9916f; --t1:#2a3352; --t2:#33406a; --t3:#3d4d82; --t4:#495c9b; --t5:#93a6d8; --t6:#c5d0ec;
+  --c1:#22252f; --c1k:#aab4d4; --c2:#182b29; --c2k:#74d3ca; --c3:#1a2536; --c3k:#93bbf5;
+  --e1:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5),0 6px 14px -6px rgba(0,0,0,.6);
+  --e2:inset 0 1px 0 rgba(255,255,255,.07),0 1px 3px rgba(0,0,0,.5),0 12px 26px -6px rgba(0,0,0,.7);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --page:#13151b; --panel:#1a1d25; --card:#232733; --bar:#0c0d11; --bar-ink:#eef0f6;
+  --ink:#eef0f6; --ink2:#d3d7e2; --ink3:#b4bacb; --action:#b9c5f5; --on-action:#141926; --star:#f2c14e; --link:#8ab4ff; --o1:#4a2c1f; --o2:#5e3524; --o3:#77412a; --o4:#935032; --o5:#c96442; --o6:#e08a66; --brand:#e9916f; --t1:#2a3352; --t2:#33406a; --t3:#3d4d82; --t4:#495c9b; --t5:#93a6d8; --t6:#c5d0ec;
+  --c1:#22252f; --c1k:#aab4d4; --c2:#182b29; --c2k:#74d3ca; --c3:#1a2536; --c3k:#93bbf5;
+  --e1:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.5),0 6px 14px -6px rgba(0,0,0,.6);
+  --e2:inset 0 1px 0 rgba(255,255,255,.07),0 1px 3px rgba(0,0,0,.5),0 12px 26px -6px rgba(0,0,0,.7);}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink2);font:400 14.5px/1.45 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+.st{color:var(--star);letter-spacing:1px;white-space:nowrap}
+
+/* title row: the hero is the name */
+.top{background:var(--bar);color:var(--bar-ink);display:flex;gap:4px 28px;align-items:center;justify-content:space-between;padding:8px 20px;flex-wrap:wrap}
+.top h1{font-size:30px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.top h1 span{font-weight:500;font-size:19px;margin-left:10px;color:#f2a488}
+.top p{font-size:14px;flex:1 1 520px;text-align:right}
+.bigst{white-space:nowrap}
+.top .st{color:#ffd470}
+.bigst{display:inline-flex;gap:18px;margin-left:16px;vertical-align:middle}
+.bigst .pair b{font-size:24px;color:#fff}
+.bigst .pair .st{font-size:20px}
+
+main{padding:8px 20px 10px;display:grid;gap:8px;max-width:1560px;margin:0 auto}
+
+/* timeline: six linked arrows, light to dark */
+.tl{display:grid;grid-template-columns:repeat(6,1fr)}
+.ms{display:grid;gap:1px;align-content:start;padding-right:8px;min-width:0}
+.ms .id{height:42px;display:flex;align-items:center;gap:9px;padding-left:26px;font-size:17.5px;font-weight:700;color:var(--ink);white-space:nowrap;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-right:-13px;margin-bottom:4px}
+.ms:first-child .id{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:14px}
+.ms:nth-child(1) .id{background:var(--t1)}.ms:nth-child(2) .id{background:var(--t2)}.ms:nth-child(3) .id{background:var(--t3)}.ms:nth-child(4) .id{background:var(--t4)}
+.ms:nth-child(5) .id{background:var(--t5);color:var(--page)}.ms:nth-child(6) .id{background:var(--t6);color:var(--page)}
+.ms .id svg{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ms .launch,.ms .more{padding-left:14px}
+.ms .when{position:relative;text-align:center;font-size:19px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;padding:0 0 5px;margin:0 -8px 7px 0;border-bottom:3px solid var(--ink3);white-space:nowrap}
+.ms .when::after{content:"";position:absolute;left:0;bottom:-8px;width:3px;height:13px;background:var(--ink3);border-radius:2px}
+.ms:last-child .when::before{content:"";position:absolute;right:-2px;bottom:-9.5px;border:8px solid transparent;border-left:12px solid var(--ink3);border-right:0}
+.ms .launch{font-size:20px;font-weight:700;color:var(--ink);line-height:1.2}
+.ms .more{font-size:13px;color:var(--ink2);line-height:1.3}
+
+/* two halves */
+.halves{display:grid;grid-template-columns:7fr 17fr;gap:10px;align-items:start}
+.halves>*{min-width:0}
+.guide{display:grid;gap:6px}
+.first{background:var(--o6);color:#fff;border-radius:14px;padding:9px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;box-shadow:var(--e2)}
+.first .lab{font-size:14px;font-weight:600}
+.first .st{color:#ffd470}
+.first a.t{color:#fff;font-weight:700;font-size:20px;line-height:1.2;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.first .go{grid-column:2;grid-row:1/3;background:#fff;color:var(--o6);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.first .go:hover{text-decoration:underline}
+.shelf{background:var(--card);border-radius:12px;box-shadow:var(--e1);overflow:hidden}
+.shelf h3{font-size:14.5px;font-weight:700;padding:4px 12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.shelf h3 button{border:0;background:none;padding:0;font-size:13px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.shelf li{font-size:14px;line-height:1.3}
+.shelf:not(.all) li:nth-child(n+4){display:none}
+.allthree{font-size:13.5px;color:var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:0 4px}
+.allthree button{border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:2px;margin-left:auto}
+.shelf[data-k="0"] h3{background:var(--o5);color:#fff}.shelf[data-k="1"] h3{background:var(--o4);color:var(--ink)}
+.shelf[data-k="2"] h3{background:var(--o3);color:var(--ink)}.shelf[data-k="3"] h3{background:var(--o2);color:var(--ink)}
+.shelf ol{display:grid;gap:2px;padding:5px 12px 6px}
+.src{display:grid;grid-template-columns:42px 1fr;gap:6px;align-items:baseline;font-size:14px;line-height:1.3}
+
+.eco{display:grid;gap:8px}
+.grp{border-radius:14px;padding:7px 10px 9px;display:grid;gap:5px}
+.grp[data-g="0"]{background:var(--c1)} .grp[data-g="1"]{background:var(--c2)} .grp[data-g="2"]{background:var(--c3)}
+.grp[data-g="0"] .gk{color:var(--c1k)} .grp[data-g="1"] .gk{color:var(--c2k)} .grp[data-g="2"] .gk{color:var(--c3k)}
+.gh{display:flex;gap:6px;align-items:baseline}
+.gk{font-size:18px;font-weight:700}
+.gl{font-size:14px;color:var(--ink2);flex:1}
+.tally{display:inline-flex;gap:14px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;align-items:baseline}
+.pair{display:inline-flex;gap:5px;align-items:baseline}
+.pair .st{font-size:15px;letter-spacing:2px}
+.pair b{font-weight:700;font-size:15px}
+.cnt{font-size:14px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums;margin-left:6px}
+.row{background:var(--card);border-radius:10px;box-shadow:var(--e1);padding:6px 12px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;gap:2px 14px;align-items:baseline;transition:transform .12s,box-shadow .12s}
+.row:hover{transform:translateY(-1px);box-shadow:var(--e2)}
+.row button{border:0;background:none;padding:0;text-align:left;display:flex;gap:8px;align-items:baseline;flex-wrap:nowrap;min-width:0;white-space:nowrap}
+.row button b{font-size:15px;font-weight:600;color:var(--ink)}
+.row button::after,.vcard button::after{content:"›";color:var(--link);font-weight:700;margin-left:6px}
+.row button span{font-size:13px;color:var(--ink2)}
+.row .one{font-size:13.5px;line-height:1.3;min-width:0}
+.foot{font-size:12.5px;color:var(--ink2)}
+
+/* card sheet */
+dialog{border:0;padding:0;border-radius:22px;background:var(--page);color:var(--ink2);width:min(1100px,94vw);max-height:90vh;box-shadow:var(--e2)}
+dialog::backdrop{background:rgba(12,14,20,.55)}
+.sh{padding:18px 20px;display:grid;gap:12px}
+.shh{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.shh h2{font-size:21px;color:var(--ink)}
+.shb{display:flex;gap:8px}
+.shh button{border:0;background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:600;color:var(--ink)}
+.shh #xa{background:var(--o6);color:#fff}
+.sub [data-sub]{border:0;background:none;padding:0;justify-self:start;font-size:13.5px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.sub.open{grid-column:1/-1}
+.sub.open ol{grid-template-columns:repeat(2,1fr);column-gap:18px}
+.sh .tally{gap:18px}
+.subs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sub{background:var(--panel);border-radius:18px;padding:12px;display:grid;gap:6px;align-content:start}
+.sub .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sub h3{font-size:16px;color:var(--ink);font-weight:600}
+.sub ol{display:grid;gap:5px}
+
+/* draft switch (a review tool) */
+.drafts{background:var(--panel);display:flex;gap:8px;align-items:center;padding:6px 20px;flex-wrap:wrap;font-size:13.5px}
+.drafts button{border:0;background:var(--card);box-shadow:var(--e1);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.drafts button[aria-pressed="true"]{background:var(--o6);color:#fff}
+.drafts em{font-style:normal;color:var(--ink);margin-left:6px}
+/* parts used by the other drafts */
+.tl.lite .more{display:none}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.nums div{background:var(--panel);border-radius:18px;padding:16px 20px;display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.nums div:nth-child(2){background:var(--o6);color:#fff}.nums div:nth-child(2) b{color:#fff}.nums div:nth-child(2) .st{color:#ffd470}
+.nums b{font-size:56px;font-weight:700;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nums span{font-size:17px}.nums .st{font-size:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border:0;background:var(--card);border-radius:12px;box-shadow:var(--e1);padding:12px;text-align:left;display:grid;gap:8px;align-content:space-between;min-height:92px;transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--e2)}
+.tile b{font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}
+.tile .tally{font-size:15px}
+.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lines p{background:var(--card);border-radius:12px;box-shadow:var(--e1);padding:8px 12px;display:grid;gap:2px;font-size:14px;border-top:5px solid var(--o3)}
+.lines p[data-k="0"]{border-color:var(--o6)}.lines p[data-k="1"]{border-color:var(--o5)}.lines p[data-k="2"]{border-color:var(--o4)}
+.lines b{color:var(--ink)}
+.halves.wide{grid-template-columns:5fr 7fr;align-items:stretch}
+.pickhero{background:var(--o6);color:#fff;border-radius:18px;padding:18px 26px;display:grid;gap:6px;align-content:center;box-shadow:var(--e2)}
+.pickhero span{font-size:15px;font-weight:600}.pickhero .st{color:#ffd470;margin-left:6px}
+.pickhero a{color:#fff;font-size:36px;font-weight:700;line-height:1.12;letter-spacing:-.01em;text-decoration-thickness:2px}
+.pickhero p{font-size:16px;line-height:1.4}
+.cols4 .shelf small{display:block;font-size:13px;color:var(--ink2);margin:2px 0 4px}
+.cols4 .shelf ol{gap:6px}
+.chips{display:grid;gap:6px}
+.chips button{border:0;background:var(--card);border-radius:10px;box-shadow:var(--e1);padding:7px 10px;text-align:left;font-size:14px;font-weight:600;color:var(--ink)}
+.chips button::after{content:" ›";color:var(--link)}
+.dcard{background:var(--card);border-radius:12px;box-shadow:var(--e1);padding:9px 12px;display:grid;gap:4px}
+.dcard button{border:0;background:none;padding:0;text-align:left;display:grid;gap:1px}
+.dcard button b{font-size:15.5px;font-weight:700;color:var(--ink)}
+.dcard button b::after{content:" ›";color:var(--link)}
+.dcard button span{font-size:13px;color:var(--ink2)}
+.dcard ol{display:grid;gap:3px;margin-top:2px}
+
+.vcard{background:var(--card);border-radius:12px;box-shadow:var(--e1);padding:8px 12px;display:grid;gap:3px;transition:transform .12s,box-shadow .12s}
+.vcard:hover{transform:translateY(-2px);box-shadow:var(--e2)}
+.vcard button{border:0;background:none;padding:0;text-align:left}
+.vcard button b{font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}
+.vcard .one{font-size:13.5px;line-height:1.3}
+.cols3 .grp{align-content:start}
+/* motion: the axis arrives left to right, then the pick's stars glint once every few seconds */
+@keyframes arrive{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes glint{0%,86%,100%{transform:scale(1);filter:none}92%{transform:scale(1.28);filter:brightness(1.5)}}
+@keyframes lift{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ms{animation:arrive .45s cubic-bezier(.2,.7,.2,1) backwards}
+.ms:nth-child(2){animation-delay:.09s}.ms:nth-child(3){animation-delay:.18s}.ms:nth-child(4){animation-delay:.27s}.ms:nth-child(5){animation-delay:.36s}.ms:nth-child(6){animation-delay:.45s}
+.first,.pickhero{animation:lift .5s .55s cubic-bezier(.2,.7,.2,1) backwards}
+.first .st,.pickhero .st{display:inline-block;animation:glint 4.5s 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ms,.first,.pickhero,.first .st,.pickhero .st{animation:none}}
+
+@media (max-width:1100px){
+  .top h1{white-space:normal} .top p{text-align:left;flex-basis:100%;white-space:normal}
+  .row button{flex-wrap:wrap;white-space:normal}
+  .tl{grid-template-columns:repeat(2,1fr);gap:10px 0}
+  .halves,.halves.wide,.subs,.cols3,.cols4,.lines{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}.nums b{font-size:36px}
+  .pickhero a{font-size:26px}
+  .row{grid-template-columns:1fr}
+  .gh{flex-wrap:wrap}
+}
+@media (max-width:520px){.tl{grid-template-columns:1fr}.ms .id{margin-right:0}}
+@media (prefers-reduced-motion:reduce){.row{transition:none}}
+.cols3>*,.cols4>*,.vcard,.dcard,.grp{min-width:0}
+.gh{flex-wrap:wrap}
+.vcard .tally,.gh .tally{flex-wrap:wrap;gap:4px 12px}
+.gh .tally{margin-left:auto}
+
+/* ---------- six looks for the three-column page (class on body) ---------- */
+.strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:8px;align-items:stretch}
+.strip .first{grid-template-columns:1fr;align-content:center}
+.strip .first .go{grid-column:1;grid-row:auto;justify-self:start}
+.strip .shelf li{font-size:13.5px}
+
+/* 2. hard bands */
+body[data-look="hard"] .cols3{gap:18px}
+body[data-look="hard"] .grp{background:var(--page);padding:0;border-radius:14px;box-shadow:var(--e2);overflow:hidden;gap:0}
+body[data-look="hard"] .gh{padding:9px 12px}
+body[data-look="hard"] .grp[data-g="0"] .gh{background:var(--c1k)}
+body[data-look="hard"] .grp[data-g="1"] .gh{background:var(--c2k)}
+body[data-look="hard"] .grp[data-g="2"] .gh{background:var(--c3k)}
+body[data-look="hard"] .gh .gk,body[data-look="hard"] .gh .cnt,body[data-look="hard"] .gh .tally,body[data-look="hard"] .gh .tally b{color:var(--page)}
+body[data-look="hard"] .gh .st{color:#ffd470}
+body[data-look="hard"] .vcard{border-radius:0;box-shadow:none;border-bottom:2px solid var(--panel);padding:9px 12px}
+body[data-look="hard"] .guide{background:var(--panel);border-radius:14px;padding:8px}
+
+/* 3. floating */
+body[data-look="float"] .grp{background:none;padding:0;gap:10px}
+body[data-look="float"] .gh{background:var(--card);border-radius:999px;padding:7px 16px;box-shadow:var(--e2)}
+body[data-look="float"] .vcard,body[data-look="float"] .shelf{box-shadow:0 2px 4px rgba(18,26,56,.16),0 0 22px rgba(18,26,56,.12),0 18px 30px -10px rgba(18,26,56,.3);border-radius:16px}
+body[data-look="float"] .vcard:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 3px 6px rgba(18,26,56,.18),0 0 26px rgba(18,26,56,.14),0 26px 40px -12px rgba(18,26,56,.38)}
+body[data-look="float"] .first{box-shadow:0 2px 4px rgba(120,40,10,.3),0 18px 30px -10px rgba(120,40,10,.5)}
+body[data-look="float"] .cols3{gap:16px}
+
+/* 4. colour-led */
+body[data-look="colour"] .vcard{border-left:6px solid}
+body[data-look="colour"] .grp[data-g="0"] .vcard{border-color:var(--c1k)}
+body[data-look="colour"] .grp[data-g="1"] .vcard{border-color:var(--c2k)}
+body[data-look="colour"] .grp[data-g="2"] .vcard{border-color:var(--c3k)}
+body[data-look="colour"] .gk{font-size:22px}
+body[data-look="colour"] .grp[data-g="0"] .vcard button b{color:var(--c1k)}
+body[data-look="colour"] .grp[data-g="1"] .vcard button b{color:var(--c2k)}
+body[data-look="colour"] .grp[data-g="2"] .vcard button b{color:var(--c3k)}
+body[data-look="colour"] .ms:nth-child(1) .id{background:var(--o1)}
+body[data-look="colour"] .ms:nth-child(2) .id{background:var(--o2)}
+body[data-look="colour"] .ms:nth-child(3) .id{background:var(--o3)}
+body[data-look="colour"] .ms:nth-child(4) .id{background:var(--o4)}
+body[data-look="colour"] .ms:nth-child(5) .id{background:var(--o5);color:#fff}
+body[data-look="colour"] .ms:nth-child(6) .id{background:var(--o6);color:#fff}
+
+/* 5. motion */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(194,85,45,.45),var(--e2)}50%{box-shadow:0 0 0 9px rgba(194,85,45,0),var(--e2)}}
+body[data-look="motion"] .grp{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
+body[data-look="motion"] .grp:nth-child(1){animation-delay:.6s}
+body[data-look="motion"] .grp:nth-child(2){animation-delay:.75s}
+body[data-look="motion"] .grp:nth-child(3){animation-delay:.9s}
+body[data-look="motion"] .vcard{animation:rise .45s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .18s,box-shadow .18s}
+body[data-look="motion"] .vcard:nth-child(2){animation-delay:1s}
+body[data-look="motion"] .vcard:nth-child(3){animation-delay:1.1s}
+body[data-look="motion"] .vcard:nth-child(4){animation-delay:1.2s}
+body[data-look="motion"] .vcard:nth-child(5){animation-delay:1.3s}
+body[data-look="motion"] .shelf{animation:rise .45s .7s cubic-bezier(.2,.7,.2,1) backwards}
+body[data-look="motion"] .first{animation:lift .5s .55s cubic-bezier(.2,.7,.2,1) backwards,breathe 2.8s 1.6s ease-in-out infinite}
+body[data-look="motion"] .vcard:hover{transform:perspective(700px) rotateX(3deg) translateY(-4px);box-shadow:var(--e2)}
+body[data-look="motion"] .ms .id svg{animation:glint 5s 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body[data-look="motion"] *{animation:none!important}}
+@media (max-width:1100px){.strip{grid-template-columns:1fr}}
+
+/* group header always on one line */
+.cols3 .gh{flex-wrap:nowrap;white-space:nowrap}
+.cols3 .gh .gk{font-size:17px}
+.cols3 .gh .tally{flex-wrap:nowrap;gap:10px;margin-left:auto}
+.cols3 .gh .pair b,.cols3 .gh .pair .st{font-size:14px}
+.drafts .sep{margin-left:14px}
+.drafts button[data-x][aria-pressed="true"]{background:var(--t6);color:var(--page)}
+
+/* the timeline is one section: a toned panel holding the axis, the identities and their launches */
+.tl{background:var(--panel);border-radius:18px;padding:8px 14px 10px;box-shadow:var(--e1)}
+.ms .more{font-size:13.5px}
+
+/* shelf sources: one line each, a small topic label in front */
+.shelf li{display:flex;gap:8px;align-items:baseline;min-width:0;white-space:nowrap}
+.shelf li a{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tag{flex:none;width:74px;font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:var(--panel);border-radius:6px;padding:1px 0;text-align:center}
+.strip .shelf ol{gap:5px;padding:7px 10px 8px}
+.strip .shelf li{font-size:14px}
+
+/* guide on top: hard bands, and each card uses its full width (name left, stars right, source beneath) */
+body[data-look="strip"] .cols3{gap:14px}
+body[data-look="strip"] .grp{background:var(--page);padding:0;border-radius:14px;box-shadow:var(--e2);overflow:hidden;gap:0}
+body[data-look="strip"] .gh{padding:8px 12px}
+body[data-look="strip"] .grp[data-g="0"] .gh{background:var(--c1k)}
+body[data-look="strip"] .grp[data-g="1"] .gh{background:var(--c2k)}
+body[data-look="strip"] .grp[data-g="2"] .gh{background:var(--c3k)}
+body[data-look="strip"] .gh .gk,body[data-look="strip"] .gh .cnt,body[data-look="strip"] .gh .tally,body[data-look="strip"] .gh .tally b{color:var(--page)}
+body[data-look="strip"] .gh .st{color:#ffd470}
+body[data-look="strip"] .vcard{border-radius:0;box-shadow:none;border-bottom:2px solid var(--panel);padding:8px 12px}
+body[data-look="strip"] .vcard,body[data-text="least"] .vcard{grid-template-columns:1fr auto;align-items:baseline;column-gap:12px}
+body[data-look="strip"] .vcard .links,body[data-look="strip"] .vcard .prob,body[data-text="least"] .vcard .links,body[data-text="least"] .vcard .prob{grid-column:1/-1}
+body[data-look="strip"] .first{padding:14px 16px}
+
+/* text density: least (names, counts, stars), medium (adds one source per card), full (adds the problem line and three sources) */
+.vcard .prob{font-size:13px;color:var(--ink2);line-height:1.3}
+.vcard .links{display:grid;gap:2px;font-size:13.5px;line-height:1.3}
+.vcard .links li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-text="medium"] .vcard .prob,body[data-text="least"] .vcard .prob{display:none}
+body[data-text="medium"] .vcard .links li:nth-child(n+2),body[data-text="least"] .vcard .links{display:none}
+body[data-text="least"] .allthree,body[data-text="least"] .foot{display:none}
+body[data-text="least"] .shelf:not(.all) li:nth-child(n+2){display:none}
+body[data-text="least"] .vcard{padding-top:11px;padding-bottom:11px}
+body[data-text="full"] .shelf li{display:flex}
+.shelf ol,.vcard .links{grid-template-columns:minmax(0,1fr)}
+.shelf,.guide,.strip>*{min-width:0}
+.tl{overflow:hidden}
+
+/* three labelled sections: timeline, picks, ecosystems */
+.sec{display:grid;gap:5px;min-width:0}
+.sec>h2{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.sec>h2::after{content:"";flex:1;height:2px;background:var(--axis,var(--t3));border-radius:2px}
+main{gap:10px}
+/* narrow columns (guide on the left): keep headers on one line */
+.halves .cols3 .gh .pair:nth-child(n+2){display:none}
+.halves .vcard .tally{flex-wrap:wrap;gap:2px 10px}
+.halves .cols3 .gh .cnt{font-size:13px;margin-left:2px}
+.grp{overflow:hidden}
+.vcard .tag{display:none}
+.tag{width:58px;font-size:11.5px}
+.strip{grid-template-columns:.95fr repeat(4,1.12fr)}
+.strip .shelf li{font-size:13.5px;gap:6px}
+body[data-look="strip"] .vcard{grid-template-columns:minmax(0,1fr) auto}
+body[data-look="strip"] .vcard button{white-space:nowrap}
+body[data-look="strip"] .vcard .tally{gap:10px}
+/* each milestone is one unit: the identity arrow is the head, the release and its features hang from it */
+.ms .id{margin-bottom:0}
+.ms .body{display:grid;gap:1px;background:var(--card);margin:0 16px 0 0;padding:5px 10px 7px 12px;border-radius:0 0 12px 12px;box-shadow:var(--e1);border-left:5px solid var(--t4);min-width:0}
+.ms:nth-child(1) .body{border-color:var(--t2)}.ms:nth-child(2) .body{border-color:var(--t3)}.ms:nth-child(3) .body{border-color:var(--t4)}.ms:nth-child(4) .body{border-color:var(--t4)}.ms:nth-child(5) .body{border-color:var(--t5)}.ms:nth-child(6) .body{border-color:var(--t6)}
+.ms .lab2{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.ms .body .launch,.ms .body .more{padding-left:0}
+.ms .more b{font-weight:700;color:var(--ink)}
+.tl{padding-bottom:12px}
+.ms .body .launch{font-size:18px;white-space:nowrap}
+.strip .first .lab{font-size:13px}
+.strip .first a.t{font-size:19px}
+/* guide on top: the first pick is one slim line across, the four lists sit beneath with three sources each */
+.strip{grid-template-columns:repeat(4,1fr);gap:6px 8px}
+.strip .first{grid-column:1/-1;display:flex;gap:14px;align-items:center;padding:7px 14px;flex-wrap:wrap}
+body[data-look="strip"] .first{padding:7px 14px}
+.strip .first .lab{font-size:14px}
+.strip .first a.t{font-size:20px}
+.strip .first .go{padding:5px 14px;margin-left:auto}
+.strip .shelf ol{gap:3px;padding:5px 10px 6px}
+.strip .shelf li{font-size:14px}
+.tag{width:62px}
+main{gap:8px}
+.sec{gap:4px}
+/* single-screen compaction (3 Dec): smaller timeline, one line per feature list, tighter bands and cards */
+.tl{padding:5px 14px 8px}
+.ms .when{font-size:16px;padding-bottom:3px;margin-bottom:6px}
+.ms .id{height:34px;font-size:16px}
+.ms .id svg{width:19px;height:19px}
+.ms .body{padding:4px 10px 5px 12px}
+.ms .body .launch{font-size:17px}
+.ms .body .more{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top{padding:5px 20px}
+.top h1{font-size:27px}
+.drafts{padding:4px 20px}
+.strip{grid-template-columns:.62fr repeat(4,1fr);gap:8px}
+.strip .first{grid-column:auto;display:grid;grid-template-columns:1fr;gap:4px;align-content:center;padding:8px 12px}
+body[data-look="strip"] .first{padding:8px 12px}
+.strip .first .lab{font-size:12.5px}
+.strip .first a.t{font-size:17px;line-height:1.2}
+.strip .first .go{grid-column:1;grid-row:auto;justify-self:start;margin:2px 0 0;padding:2px 10px;font-size:12.5px}
+.strip .shelf h3{padding:3px 10px}
+.strip .shelf ol{gap:7px;padding:8px 10px 9px}
+.tag{width:56px}
+body[data-look="strip"] .gh{padding:5px 12px}
+body[data-look="strip"] .vcard{padding:5px 12px;gap:1px 12px}
+body[data-look="strip"] .cols3{gap:12px}
+.foot{font-size:12px;line-height:1.35}
+main{padding:6px 20px 8px}
+/* use the room that compaction freed: features wrap instead of being cut, lists and cards breathe */
+.ms .body .more{white-space:normal;overflow:visible}
+.ms .body{padding:5px 10px 7px 12px}
+.strip .shelf ol{gap:9px;padding:10px 10px 11px}
+.strip .shelf li{font-size:14.5px}
+.strip .first{padding:12px 14px;gap:6px}
+body[data-look="strip"] .first{padding:12px 14px}
+.strip .first a.t{font-size:19px}
+.strip .first .go{padding:4px 12px;font-size:13px}
+body[data-look="strip"] .vcard{padding:9px 12px;gap:3px 12px}
+body[data-look="strip"] .gh{padding:7px 12px}
+main{gap:10px}
+.strip{grid-template-columns:.95fr repeat(4,1fr)}
+.strip .first{padding:10px 14px;gap:4px}
+body[data-look="strip"] .first{padding:10px 14px}
+.strip .first .lab{font-size:12.5px;white-space:nowrap}
+.strip .first a.t{font-size:18px}
+/* horizontal first: wider milestone cards so every feature list holds one line; roomier ecosystem cards */
+.drafts[hidden]{display:none}
+.ms{padding-right:0}
+.ms .body{margin:0 12px 0 0;padding:5px 8px 6px 10px}
+.ms .body .more{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+body[data-look="strip"] .vcard{padding:10px 14px;gap:4px 12px}
+body[data-look="strip"] .vcard button b{font-size:15.5px}
+body[data-look="strip"] .vcard .links{font-size:14px}
+body[data-look="strip"] .gh{padding:8px 14px}
+body[data-look="strip"] .gh .gk{font-size:18px}
+.strip .shelf ol{gap:10px;padding:11px 12px 12px}
+.sec>h2{font-size:14px}
+.strip{grid-template-columns:.72fr repeat(4,1fr)}
+.strip .first .lab{white-space:normal}
+.tag{width:52px;font-size:11px}
+
+/* 3 Dec: the timeline sits on a white floating panel so the arrows stand out; everything floats */
+.tl{background:var(--card);box-shadow:var(--e2)}
+.ms .body{background:var(--panel);box-shadow:none}
+.ms:nth-child(n+5) .id{color:#fff}
+.ms .id{filter:drop-shadow(0 2px 2px rgba(18,26,56,.18))}
+/* ecosystem cards: thin floating sub-cards on a tinted column, tight inside */
+body[data-look="strip"] .grp{background:var(--panel);padding:0 0 8px;gap:7px}
+body[data-look="strip"] .grp[data-g="0"]{background:var(--c1)}
+body[data-look="strip"] .grp[data-g="1"]{background:var(--c2)}
+body[data-look="strip"] .grp[data-g="2"]{background:var(--c3)}
+body[data-look="strip"] .vcard{margin:0 8px;border:0;border-radius:10px;box-shadow:0 1px 2px rgba(18,26,56,.16),0 0 10px rgba(18,26,56,.08),0 8px 14px -8px rgba(18,26,56,.3);padding:6px 12px 7px;gap:0 12px}
+body[data-look="strip"] .vcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(18,26,56,.18),0 0 14px rgba(18,26,56,.1),0 14px 20px -8px rgba(18,26,56,.36)}
+body[data-look="strip"] .gh{margin-bottom:2px}
+.strip .shelf,.strip .first{box-shadow:0 1px 2px rgba(18,26,56,.16),0 0 12px rgba(18,26,56,.08),0 10px 16px -8px rgba(18,26,56,.3)}
+/* 3 Dec: the three ecosystems take three shades of the timeline's blue, all lighter than the picks */
+body[data-look="strip"] .grp[data-g="0"] .gh{background:var(--t2)}
+body[data-look="strip"] .grp[data-g="1"] .gh{background:var(--t3)}
+body[data-look="strip"] .grp[data-g="2"] .gh{background:var(--t4)}
+body[data-look="strip"] .gh .gk,body[data-look="strip"] .gh .cnt,body[data-look="strip"] .gh .tally,body[data-look="strip"] .gh .tally b{color:var(--ink)}
+body[data-look="strip"] .gh .st{color:var(--star)}
+body[data-look="strip"] .grp[data-g="0"],body[data-look="strip"] .grp[data-g="1"],body[data-look="strip"] .grp[data-g="2"]{background:var(--panel)}
+.ms .body{margin-right:7px}
+/* prominence is a budget: only the first pick gets the deepest shadow, the lift and the motion */
+@keyframes hover1{0%,100%{transform:translateY(-2px)}50%{transform:translateY(-6px)}}
+.strip .first{box-shadow:0 2px 4px rgba(120,40,10,.35),0 0 26px rgba(194,85,45,.35),0 22px 30px -12px rgba(120,40,10,.6);animation:hover1 3.6s ease-in-out infinite;position:relative;z-index:1}
+.strip .first .go{box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.3)}
+.strip .shelf{box-shadow:var(--e1)}
+body[data-look="strip"] .vcard{box-shadow:0 1px 2px rgba(18,26,56,.12),0 6px 10px -8px rgba(18,26,56,.24)}
+@media (prefers-reduced-motion:reduce){.strip .first{animation:none}}
+/* first pick: three centred lines; the button sits on the title's line */
+.strip{grid-template-columns:1.05fr repeat(4,1fr)}
+.strip .first{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center;gap:3px;padding:10px 12px}
+body[data-look="strip"] .first{padding:10px 12px}
+.strip .first .lab{font-size:14px;font-weight:700}
+.strip .first .when2{font-size:13px;font-weight:600}
+.strip .first .when2 .st{color:#ffd470;margin-left:4px}
+.strip .first .tline{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:nowrap;margin-top:3px}
+.strip .first a.t{font-size:15.5px;line-height:1.2;white-space:nowrap}
+.strip .first .go{grid-column:auto;grid-row:auto;margin:0;padding:3px 9px;font-size:12px;flex:none}
+.strip{grid-template-columns:1.22fr repeat(4,1fr)}
+.strip .first a.t{font-size:15px}
+.strip .first .tline{gap:6px}
+/* first pick: left-aligned, vertically centred, compact */
+.strip{grid-template-columns:1.05fr repeat(4,1fr)}
+.strip .first{justify-items:start;text-align:left;align-content:center;gap:2px;padding:8px 14px}
+body[data-look="strip"] .first{padding:8px 14px}
+.strip .first .tline{justify-content:flex-start;margin-top:2px}
+.strip .first a.t{font-size:15px}
+/* ecosystem headers: three strong steps of the timeline's blue */
+body[data-look="strip"] .grp[data-g="0"] .gh{background:var(--t4)}
+body[data-look="strip"] .grp[data-g="1"] .gh{background:var(--t5)}
+body[data-look="strip"] .grp[data-g="2"] .gh{background:var(--t6)}
+body[data-look="strip"] .grp[data-g="1"] .gh *,body[data-look="strip"] .grp[data-g="2"] .gh *{color:#fff}
+body[data-look="strip"] .grp[data-g="1"] .gh .st,body[data-look="strip"] .grp[data-g="2"] .gh .st{color:#ffd470}
+.strip{grid-template-columns:1.2fr repeat(4,1fr)}
+.strip .first a.t{font-size:14.5px}
+/* narrower first pick: the title wraps and the button follows its last word */
+.strip{grid-template-columns:.7fr repeat(4,1fr)}
+.strip .first{padding:8px 12px}
+body[data-look="strip"] .first{padding:8px 12px}
+.strip .first .tline{display:block;line-height:1.35}
+.strip .first a.t{white-space:normal;font-size:15.5px}
+.strip .first .go{display:inline-block;margin-left:6px;vertical-align:1px}
+/* the Read button sits at the card's right edge, away from the title, and smaller */
+.strip .first .go{position:absolute;right:10px;top:8px;margin:0;padding:2px 8px;font-size:11.5px}
+.strip .first .lab{padding-right:64px}
+/* fewer stars: each card shows only its three-star count; the column headers keep three-star and two-star */
+body[data-look="strip"] .vcard .pair:nth-child(n+2){display:none}
+.strip .first .go{top:auto;bottom:9px}
+.strip .first .lab{padding-right:0;white-space:nowrap}
+
+/* links into the catalogue */
+a.gk{text-decoration:none}
+a.gk:hover{text-decoration:underline}
+body[data-look="strip"] .grp[data-g="0"] a.gk{color:var(--ink)}
+body[data-look="strip"] .grp[data-g="1"] a.gk,body[data-look="strip"] .grp[data-g="2"] a.gk{color:#fff}
+.bigst a{text-decoration:none}
+.bigst a:hover .pair b{text-decoration:underline}
+
+/* page tabs in the title row: Home and Browse */
+.toptabs{display:flex;gap:2px;padding:3px;border-radius:999px;background:#3c4043}
+.toptabs a{display:inline-flex;align-items:center;min-height:30px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:600;color:#e3e5e8;text-decoration:none}
+.toptabs a:hover{background:#4a4e53;color:#fff}
+.toptabs a[aria-current="page"]{background:#fff;color:#202124}
+
+/* Home under the library's strip: the facts line, and headings that are doors into Browse */
+.facts{max-width:1560px;margin:0 auto;padding:2px 20px 0;font-size:14px;color:var(--ink);display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+.facts .bigst{margin-left:auto;gap:18px}
+.facts .bigst .pair b{font-size:22px;color:var(--ink)}
+.facts .bigst .pair .st{font-size:18px;color:var(--star)}
+.sec>h2 a{color:var(--ink);text-decoration:none}
+.sec>h2 a:hover{text-decoration:underline}
+.sec>h2 a::after{content:" ›";color:var(--link);font-weight:700}
+a.ms{color:inherit;text-decoration:none;border-radius:12px}
+a.ms:hover .id{filter:brightness(1.06) drop-shadow(0 4px 5px rgba(18,26,56,.3))}
+a.ms:hover .body{box-shadow:var(--e1)}
+.shelf h3 a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%}
+.shelf h3 a span{font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.shelf h3 a:hover{text-decoration:underline}
+
+/* 3 Dec, from the independent review: Home at phone width and in the dark theme */
+@media (max-width:1100px){
+  .strip{grid-template-columns:1fr}
+  .strip .first{grid-column:auto}
+  .cols3{grid-template-columns:1fr}
+  body[data-look="strip"] .vcard{grid-template-columns:minmax(0,1fr) auto}
+  body[data-look="strip"] .vcard button{white-space:normal}
+  .cols3 .gh{flex-wrap:wrap;white-space:normal}
+  .facts{padding:6px 16px 0}
+  .facts .bigst{margin-left:0}
+  .shelf li{white-space:normal}
+  .shelf li a{overflow:visible}
+  .tl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.tl{grid-template-columns:1fr}}
+/* dark theme: the two darker ecosystem headers become light fills, so their text must be dark */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-look="strip"] .grp[data-g="1"] .gh *,:root:not([data-theme="light"]) body[data-look="strip"] .grp[data-g="2"] .gh *{color:#141926}
+  :root:not([data-theme="light"]) body[data-look="strip"] .grp[data-g="1"] .gh .st,:root:not([data-theme="light"]) body[data-look="strip"] .grp[data-g="2"] .gh .st{color:#7a4a00}
+  :root:not([data-theme="light"]) .ms:nth-child(n+5) .id{color:#141926}}
+:root[data-theme="dark"] body[data-look="strip"] .grp[data-g="1"] .gh *,:root[data-theme="dark"] body[data-look="strip"] .grp[data-g="2"] .gh *{color:#141926}
+:root[data-theme="dark"] body[data-look="strip"] .grp[data-g="1"] .gh .st,:root[data-theme="dark"] body[data-look="strip"] .grp[data-g="2"] .gh .st{color:#7a4a00}
+:root[data-theme="dark"] .ms:nth-child(n+5) .id{color:#141926}

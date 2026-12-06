@@ -1,0 +1,88 @@
+/* Releases page: the same slabs and floating cards as Home. One slab per month; inside it, white cards in two columns. */
+.rel{gap:14px}
+.rtop{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin:2px 2px 0}
+.rtop h1{font:700 26px/32px var(--ui);letter-spacing:-.015em;color:var(--ink)}
+.rtop p{font:450 16px/24px var(--ui);color:var(--ink2)}
+.rtop a{margin-left:12px;font-weight:650;color:var(--pri);text-decoration:underline;text-underline-offset:3px}
+.rfil{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rfl{min-width:64px;font:700 14.5px/1 var(--ui);color:var(--ink)}
+.rcount{margin-left:auto;font:650 14.5px/1 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+.rmon{gap:14px}
+.rmon .shead h2 a{cursor:default}.rmon .shead h2 a::after{content:none}
+.hgo.rn{cursor:default}.hgo.rn::after{content:none}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;align-items:start;padding:14px 16px 14px 12px;border-radius:18px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.5),0 14px 24px -14px rgba(0,0,0,.7);transition:transform .16s ease-out}
+.rcard:hover{transform:translateY(-3px)}
+.rd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:60px;border-radius:14px;background:color-mix(in srgb,var(--gdot,#7a8298) 18%,#fff);font:650 13px/16px var(--ui);color:#3c4457}
+.rd b{font:700 24px/26px var(--ui);color:#17181c;font-variant-numeric:tabular-nums}
+.rb{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rb>b{font:700 17.5px/23px var(--ui);letter-spacing:-.008em;color:#17181c}
+.rb>span{font:400 15px/22px var(--ui);color:#2c2e33}
+.rtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.rtags i{font:650 12.5px/20px var(--ui);font-style:normal;padding:1px 10px;border-radius:999px;background:#f1f3f7;color:#3c4457}
+.rtags .tp{background:#17181c;color:#fff}
+.rtags .ts.s-beta{background:#fde9d9;color:#8a3c0c}.rtags .ts.s-generally{background:#dff2e7;color:#1a5435}.rtags .ts.s-deprecated{background:#f7dfe3;color:#8a1f33}
+.rnone{padding:30px;font:500 16px/24px var(--ui);color:var(--ink2)}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr}.rcount{margin-left:0}}
+
+/* 6 Dec b: the twelve parts in their three categories are the filter; a card names its part and its source */
+.rtop p b{color:var(--ink)}
+.rclr{margin-left:8px;background:none;font:700 15px/1 var(--ui);color:var(--pri);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rcat{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:var(--s1);box-shadow:0 8px 18px -12px rgba(12,18,40,.35),0 1px 3px rgba(12,18,40,.08)}
+.rcat .rfl{flex:1 1 100%;min-width:0;font:700 15.5px/20px var(--ui)}
+.rcat .spill{min-height:36px;padding:0 11px;gap:7px}
+.rcat .spill b{font-size:13.5px}
+.rdot{width:9px;height:9px;border-radius:50%;background:var(--gdot,#7a8298)}
+.spill[aria-pressed="true"] .rdot{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.rtags .tp{background:color-mix(in srgb,var(--gdot,#7a8298) 85%,#000);color:#fff}
+.rtags .tsrc{background:none;box-shadow:inset 0 0 0 1px #c9cdd6;color:#3c4457;font-weight:600}
+@media (max-width:1100px){.rcats{grid-template-columns:1fr}}
+.rcat{flex-wrap:wrap;row-gap:6px}
+.rcat .spill{padding:0 10px;gap:6px;flex:0 1 auto;white-space:nowrap}
+.rcat .spill .rdot{display:none}
+.rcat .spill{box-shadow:inset 0 -3px 0 var(--gdot,#7a8298),inset 0 0 0 1.5px color-mix(in srgb,var(--ink2) 30%,transparent),0 6px 12px -8px rgba(12,18,40,.3)}
+.rcat .spill b{font-size:13px}.rcat .spill i{font-size:12.5px}
+
+/* 6 Dec c: the three categories are the heroes of the view: three equal raised graphite cards, each with four equal white pills.
+   One calm palette (graphite, white, the brand orange for a pressed pill); a release card carries its path and its source, nothing else. */
+.rtop{display:flex;align-items:center;gap:8px 18px}
+.rsrc{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.rtop .rsrc a{margin:0;min-height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;border-radius:12px;background:var(--pill-bg,#fff);color:var(--pill-ink,#17181c);font:650 14px/1 var(--ui);text-decoration:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink2) 35%,transparent),0 2px 0 color-mix(in srgb,var(--ink2) 35%,transparent),0 8px 14px -8px rgba(12,18,40,.35)}
+.rtop .rsrc a::after{content:"↗";font:700 14px/1 var(--ui);color:#e2632f}
+.rtop .rsrc a:hover{transform:translateY(-1px)}
+.rcats{gap:16px}
+.rcat{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px;border-radius:22px;background:radial-gradient(120% 90% at 12% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(180deg,#2b2d34,#1a1b20 55%,#141518);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.5),0 3px 0 #08090b,0 26px 40px -22px rgba(10,12,24,.6),0 10px 18px -12px rgba(10,12,24,.4)}
+.rcat h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font:700 21px/26px var(--ui);letter-spacing:-.01em;color:#fff}
+.rcat h2 span{font:500 14px/20px var(--ui);color:#d5d7db;font-variant-numeric:tabular-nums}
+.rpills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 4px;border-radius:14px;background:#fff;color:#17181c;box-shadow:0 2px 0 rgba(0,0,0,.55),0 10px 16px -8px rgba(0,0,0,.6);cursor:pointer;transition:transform .16s ease-out}
+.rp:hover{transform:translateY(-2px)}
+.rp b{font:700 14px/18px var(--ui);white-space:nowrap}
+.rp i{font:600 13px/16px var(--ui);font-style:normal;color:#596175;font-variant-numeric:tabular-nums}
+.rp[aria-pressed="true"]{background:linear-gradient(180deg,#ffab87,#f0703f);color:#2a0d02;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #a8431d,0 10px 18px -6px rgba(240,112,63,.55)}
+.rp[aria-pressed="true"] i{color:#5a2408}
+.rd{background:#f1f3f7}
+.rtags .tp{background:#17181c;color:#fff;display:inline-flex;gap:6px;align-items:center}
+.rtags .tp u{text-decoration:none;color:#ff9466;font-weight:700}
+.rtags .tsrc{background:none;box-shadow:inset 0 0 0 1px #c9cdd6;color:#3c4457}
+@media (max-width:1100px){.rcats{grid-template-columns:1fr}.rsrc{margin-left:0}}
+@media (max-width:640px){.rp b{font-size:12.5px}.rtop h1{font-size:22px}.rcat{padding:14px}}
+
+/* 6 Dec d: the three sources are filters too, at the top right: name, how many, which period; the arrow opens Anthropic's own page */
+.rsrc{align-items:center;gap:8px}
+.rsl{font:700 14.5px/1 var(--ui);color:var(--ink)}
+.rsp{display:inline-flex;align-items:stretch;border-radius:13px;background:var(--pill-bg,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink2) 35%,transparent),0 2px 0 color-mix(in srgb,var(--ink2) 35%,transparent),0 8px 14px -8px rgba(12,18,40,.35);overflow:hidden}
+.rsp button{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 10px 0 12px;background:none;color:var(--pill-ink,#17181c);cursor:pointer;text-align:left}
+.rsp button>span{display:flex;flex-direction:column;gap:1px}
+.rsp b{font:700 14px/18px var(--ui)}
+.rsp i{font:500 12.5px/16px var(--ui);font-style:normal;color:var(--pill-sub,#3c4457);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtop .rsrc .rsp a{margin:0;min-height:0;display:grid;place-items:center;width:34px;padding:0;border-radius:0;background:none;box-shadow:inset 1.5px 0 0 color-mix(in srgb,var(--ink2) 28%,transparent);color:#e2632f;font:700 15px/1 var(--ui);text-decoration:none}
+.rtop .rsrc .rsp a::after{content:none}
+.rsp:has(button[aria-pressed="true"]){background:linear-gradient(180deg,#ffab87,#f0703f);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #a8431d,0 10px 18px -6px rgba(240,112,63,.55)}
+.rsp button[aria-pressed="true"],.rsp button[aria-pressed="true"] i{color:#2a0d02}
+.rsp:has(button[aria-pressed="true"]) a{color:#2a0d02 !important}
+.rtop .rsrc a.rx{min-height:46px;background:#17181c;color:#fff;box-shadow:0 2px 0 #000,0 8px 14px -8px rgba(0,0,0,.5)}
+.rtop .rsrc a.rx::after{color:#ff9466}
+.rtags .tsrc{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:640px){.rsp{flex:1 1 100%}.rsp button{flex:1}.rtop .rsrc a.rx{flex:1 1 100%;justify-content:center}}
