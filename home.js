@@ -33,9 +33,9 @@ function hero() {
   return `<p class="letter"><span class="dear">Dear reader,</span> Anthropic publishes about Claude in seven places: <a href="https://claude.com/marketplace" target="_blank" rel="noopener">marketplace</a>, <a href="https://platform.claude.com/docs" target="_blank" rel="noopener">developer docs</a>, <a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code docs</a>, <a href="https://support.claude.com" target="_blank" rel="noopener">help centre</a>, <a href="https://claude.com/resources" target="_blank" rel="noopener">resource library</a>, <a href="https://www.anthropic.com/research" target="_blank" rel="noopener">research pages</a> and <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">news</a>. Releases are logged in four more: <a href="https://claude.com/changelog" target="_blank" rel="noopener">changelog</a>, <a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">platform release notes</a>, <a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noopener">Claude apps release notes</a> and <a href="https://x.com/ClaudeDevs" target="_blank" rel="noopener">Claude Devs on X</a>. This is one map of all of it: ${n(own)} articles, ${n(G.groups[2].c)} apps and ${n((window.RELEASES || []).length)} releases, categorised by Core platform, Agents and Apps.</p><section class="hero">
     <a class="feature" href="${esc(f.u)}" target="_blank" rel="noopener">
       <img src="covers/photo/1-0-4.jpg" alt="">
-      <span class="ftxt"><span class="eyebrow">Editor's first pick, ${NOW}: article ${stars(3)}</span><b>${esc(f.t)}</b><span class="why">${esc(f.w || '')}</span><span class="cta">Read it</span></span>
+      <span class="ftxt"><span class="kind">Article</span><span class="eyebrow">Editor's first pick, ${NOW} <span class="schip" role="img" aria-label="three stars">★★★</span></span><b>${esc(f.t)}</b><span class="why">${esc(f.w || '')}</span><span class="cta">Read it</span></span>
     </a>
-    ${rp ? `<a class="feature frel" href="${esc(rp.u)}" target="_blank" rel="noopener"><span class="ftxt"><span class="eyebrow">Editor's first pick, ${NOW}: release ${stars(rp.r || 3)}</span><b>${esc(rp.t)}</b><span class="why">${esc(rp.s)}</span><span class="frow"><span class="cta">Read it</span><span class="fdate">Released ${rday}</span></span></span></a>` : ''}
+    ${rp ? `<a class="feature frel" href="${esc(rp.u)}" target="_blank" rel="noopener"><img src="covers/photo/1-0-0.jpg" alt=""><span class="ftxt"><span class="kind">Release</span><span class="eyebrow">Editor's first pick, ${NOW} <span class="schip" role="img" aria-label="three stars">${'★'.repeat(rp.r || 3)}</span></span><b>${esc(rp.t)}</b><span class="why">${esc(rp.s)}</span><span class="frow"><span class="cta">Read it</span><span class="fdate">Released ${rday}</span></span></span></a>` : ''}
     <div class="stats">
       <a class="stat all" href="releases.html"><span class="sl">Releases</span><b>${n(RL.filter(r => r.r).length)}</b><span>starred, of ${n(RL.length)} releases</span></a>
       ${G.groups.map((g, i) => `<a class="stat" href="catalog.html#eco-${i}"><span class="sl">${i === 2 ? 'Apps' : g.g}</span><b>${n(starred(g))}</b><span>starred, of ${n(g.c)} ${i === 2 ? 'apps' : 'articles'}</span></a>`).join('')}
@@ -44,7 +44,7 @@ function hero() {
 function timeline() {
   const when = w => { const [y, hf] = w.split(' '); return `<b>${y}</b>${hf === 'H1' ? 'January to June' : 'July to December'}` };
   return `<section class="sec band">${head('catalog.html#era-0', 'How Claude became what it is', 'Each period opens its articles')}<div class="tline">` +
-    G.chrono.map((c, i) => `<a class="era t${i}" href="catalog.html#era-${i}"><span class="ew">${when(c[0])}</span><span class="ed"></span><span class="ec"><span class="en">${c[1]}</span><span class="el">${c[2]}</span><span class="em">${c[3]}</span><span class="eg">Read ${n(ERA_N[i])} articles</span></span></a>`).join('') + `</div></section>`;
+    G.chrono.map((c, i) => `<a class="tera t${i}" href="catalog.html#era-${i}"><span class="ew">${when(c[0])}</span><span class="ed"></span><span class="ec"><span class="en">${c[1]}</span><span class="el">${c[2]}</span><span class="em">${c[3]}</span><span class="eg">Read ${n(ERA_N[i])} articles</span></span></a>`).join('') + `</div></section>`;
 }
 function picks() {
   const shelves = [['list-friend', 'Send to a friend', window.FRIEND], ['month', `New in ${month}`, G.month.items], ['list-top', 'Top five of all time', G.top5.slice(1)], ['list-leaders', 'Category leaders', G.groups.flatMap(g => g.cards.map(c => c.subs.flatMap(s => s.top).sort((p, q) => q.s - p.s)[0])).filter(Boolean)]];
@@ -56,12 +56,23 @@ function picks() {
         `<ol>${rest.map(y => `<li><img class="th" src="${ph(y)}" alt="" decoding="async">${ext(y)}</li>`).join('')}</ol></div>` }).join('') + `</div></section>`;
 }
 function ecos() {
-  return `<section class="sec band">${head('catalog.html', 'Everything, by category', `All ${n(total)} in Browse`)}<div class="ecos">` +
-    G.groups.map((g, i) => `<div class="eco e${i}"><a class="eh" href="catalog.html#eco-${i}"><b>${g.g}</b><span>${n(g.c)} ${i === 2 ? 'apps' : 'articles'}</span><em>★ ${n(starred(g))} starred</em></a><div class="parts">` +
+  return `<section class="sec band">${head('catalog.html', 'Articles and apps, by category', `All ${n(total)} in Browse`)}<div class="ecos">` +
+    G.groups.map((g, i) => `<div class="eco e${i} kc${i}"><a class="eh" href="catalog.html#eco-${i}">${window.KTILE(i)}<b>${g.g}</b><span>${n(g.c)} ${i === 2 ? 'apps' : 'articles'}</span><em>★ ${n(starred(g))} starred</em></a><div class="parts">` +
       g.cards.map((c, j) => `<a class="part g${HUE[i][j]}" href="catalog.html#card-${i}-${j}" title="${esc(c.t)}"><img src="covers/photo/s/${PHOTO[i][j]}.jpg" alt="" decoding="async"><b>${NAME[i][j]}</b><span class="tot">${n(c.c)} ${i === 2 ? 'apps' : 'articles'}</span><em>★ ${n(starred(c))} starred</em><i class="pgo" aria-hidden="true">Read</i></a>`).join('') + `</div></div>`).join('') + `</div></section>`;
 }
+// Releases in the same structure as the articles and apps: three categories, four parts each; a part opens the Releases view on that part.
+const PHOTO_R = [['0-0-4', '0-1-2', '0-2-3', '0-3-0'], ['1-0-3', '1-1-0', '1-2-2', '1-3-1'], ['2-0-1', '2-1-1', '2-2-0', '2-3-1']];
+function rels() {
+  const RL = window.RELEASES || []; if (!RL.length) return '';
+  const of = k => RL.filter(r => r.c === k), st = rs => rs.filter(r => r.r).length;
+  return `<section class="sec band">${head('releases.html', 'Releases, by category', `All ${n(RL.length)} in Releases`)}<div class="ecos">` +
+    G.groups.map((g, i) => { const all = RL.filter(r => (r.c >> 2) === i);
+      return `<div class="eco e${i} kc${i}"><a class="eh" href="releases.html">${window.KTILE(i)}<b>${g.g}</b><span>${n(all.length)} releases</span><em>★ ${n(st(all))} starred</em></a><div class="parts">` +
+        [0, 1, 2, 3].map(j => { const k = i * 4 + j, rs = of(k);
+          return `<a class="part g${HUE[i][j]}" href="releases.html#${k}"><img src="covers/photo/s/${PHOTO_R[i][j]}.jpg" alt="" decoding="async"><b>${NAME[i][j]}</b><span class="tot">${n(rs.length)} releases</span><em>★ ${n(st(rs))} starred</em><i class="pgo" aria-hidden="true">Read</i></a>` }).join('') + `</div></div>` }).join('') + `</div></section>`;
+}
 const protos = `<nav class="protobar" aria-label="Prototypes"><b>Prototypes to choose from</b><a href="options.html#bar">Top bar</a><a href="options.html#nav">Finding your way</a><a href="options.html#pills">Pills</a><a href="options.html#sort">Sorting</a></nav>`;
-$('#home').innerHTML = hero() + picks() + ecos() + timeline() +
+$('#home').innerHTML = hero() + picks() + ecos() + rels() + timeline() +
   `<p class="hfoot">An independent guide; Anthropic did not make or endorse it. Stars are one reader's rating, from each page's content, not from testing. Every card opens the original.</p>`;
 
 if (!document.getElementById('browse')) {

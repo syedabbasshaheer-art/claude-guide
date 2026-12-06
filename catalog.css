@@ -526,3 +526,20 @@ body[data-view="browse"]{padding-bottom:0}
 #list .card .shr:hover{transform:translateY(-2px)}
 #list .card .shr.ok{background:#17181c;color:#3ecf8e}
 #list .card .shr.ok::after{content:"Link copied";position:absolute;top:46px;right:0;padding:6px 11px;border-radius:10px;background:#17181c;color:#fff;font:650 13px/18px var(--ui);white-space:nowrap;box-shadow:0 8px 16px -4px rgba(0,0,0,.5)}
+
+/* 6 Dec j: ONE colour theme for the three categories, on Home, Browse and Releases alike. Soft material tones, never sharp:
+   Core platform a dusty violet, Agents a sage green, Apps marketplace a clay orange. The tone shows on the icon tile beside the
+   category's name and as a thin edge on its card. Cards are never filled with it. */
+:root{--k0s:#8377c4;--k0:#eeebf8;--k1s:#5c9e83;--k1:#e3f1ea;--k2s:#cf8a5e;--k2:#f9ebe1}
+.kc0,.k0{--ks:var(--k0s);--kb:var(--k0)}.kc1,.k1{--ks:var(--k1s);--kb:var(--k1)}.kc2,.k2{--ks:var(--k2s);--kb:var(--k2)}
+.ktile{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;color:#fff;vertical-align:middle;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--ks) 72%,#fff),var(--ks));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.14),0 2px 0 color-mix(in srgb,var(--ks) 60%,#000),0 8px 12px -6px color-mix(in srgb,var(--ks) 65%,transparent)}
+.gtog .gname{display:inline-flex;align-items:center;gap:10px}
+#rail .fgroup.ecof,#relrail .fgroup.ecof{box-shadow:var(--e2),inset 0 3px 0 var(--ks)}
+.cols .lh h2{display:flex;align-items:center;gap:10px}
+.cols .lvl{box-shadow:inset 0 3px 0 var(--ks),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.07),0 3px 0 #08090b,0 30px 50px -22px rgba(10,12,24,.6)}
+.eh{gap:10px}
+.band .eco{box-shadow:inset 0 3px 0 var(--ks),0 2px 0 rgba(0,0,0,.5),0 16px 26px -14px rgba(0,0,0,.7)}
+/* the panel stands off from the main column by a soft shadow, in Browse and in Releases */
+#rail,#relrail{filter:drop-shadow(8px 0 14px rgba(12,18,40,.07))}

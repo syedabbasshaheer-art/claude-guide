@@ -27,3 +27,9 @@ document.addEventListener('click', function (e) {
   var fail = function () { show('<span><b>Copy this link</b><input readonly value="' + location.href.replace(/"/g, '&quot;') + '" onfocus="this.select()"></span>', 12000) };
   try { navigator.clipboard.writeText(location.href).then(done, fail) } catch (err) { fail() }
 });
+
+// The three categories carry one small raised icon tile each, in the category's own tone, everywhere they are named: Home, Browse and Releases.
+window.KTILE = function (i) {
+  var P = ['<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>', '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16.5h5M2.5 13v3M21.5 13v3"/><circle cx="12" cy="3.2" r="1.2"/>', '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 14v6M14 17h6"/>'];
+  return '<span class="ktile k' + i + '" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + P[i] + '</svg></span>';
+};

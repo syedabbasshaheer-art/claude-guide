@@ -127,10 +127,10 @@ function rail() {
     `<section class="fgroup lists solo">${row('data-l="saved"', S.list === 'saved', 'My saved', S.fav.size, `<i class="sym star">${STAR}</i>`, '', tip('My saved', 'The sources you starred. They are kept in this browser only.'))}</section>` +
     C.tree.map((g, gi) => { const all = es.filter(r => r[4] === gi), here = eb.filter(r => r[4] === gi), on = S.eco === gi;
       const none = !all.length ? `<p class="gnote">None match</p>` : '';
-      return grp('eco' + gi, esc(g.g), all.length, '',
+      return grp('eco' + gi, window.KTILE(gi) + esc(g.g), all.length, '',
         none || `<div class="all">${row(`data-eco="${gi}"`, on && S.card === null, `All of ${esc(g.g)}`, here.length, '', 'allrow', tip(`All of ${g.g}`, G.groups[gi].line + '. Tick it to see every part of this section together.'))}</div>` +
         g.cards.map((cd, ci) => `<div class="g${HUE2[gi][ci]}">${row(`data-card="${gi}-${ci}"`, on && S.card === ci, RAILNAME[gi][ci], here.filter(r => r[5] === ci).length, sym(gi, ci), '', tip(cd.full, cd.t + '.'))}</div>`).join(''),
-        'ecof' + (on ? ' on' : ''), tip(g.g, G.groups[gi].line + '. Press to fold or open this section.')) }).join('') +
+        'ecof kc' + gi + (on ? ' on' : ''), tip(g.g, G.groups[gi].line + '. Press to fold or open this section.')) }).join('') +
     grp('eras', 'How Claude changed', rb.filter(r => r[9] >= 0).length, '',
       C.eras.map((e, k) => row(`data-era="${k}"`, S.era === k, `<b class="per">${G.chrono[k][0]}</b><span>${esc(e)}</span>`, rb.filter(r => r[9] === k).length, '<i class="node"></i>', 'era', tip(`${G.chrono[k][0]}: ${e}`, `${ERATIP[k]} The row shows sources about this stage, whenever they were written.`))).join(''),
       'eraf', tip('How Claude changed', 'Claude took on a new role every half-year. Pick one to see the sources about that stage.'));
@@ -193,7 +193,7 @@ function drill(v) {
   let out = crumbHtml();
   if (S.card === null) {
     out += `<div class="${S.eco === null ? 'cols' : 'one'}">` + (S.eco === null ? [0, 1, 2] : [S.eco]).map(g => { const rs = v.filter(r => r[4] === g); if (!rs.length) return '';
-      return `<section class="lvl"><div class="lh"><h2>${esc(C.tree[g].g)}</h2><p>${esc(G.groups[g].line)}.</p><span class="lhn">${n(rs.length)} ${unit(g)}</span>${figs(rs)}</div><div class="boxes">` +
+      return `<section class="lvl kc${g}"><div class="lh"><h2>${window.KTILE(g)}${esc(C.tree[g].g)}</h2><p>${esc(G.groups[g].line)}.</p><span class="lhn">${n(rs.length)} ${unit(g)}</span>${figs(rs)}</div><div class="boxes">` +
         C.tree[g].cards.map((c, ci) => { const cr = rs.filter(r => r[5] === ci); if (!cr.length) return '';
           return `<button class="box g${HUE2[g][ci]}" data-pc="${g}-${ci}"><img src="covers/photo/s/${PHOTO1[g][ci]}.jpg" alt="" decoding="async"><span class="bt"><b>${RAILNAME[g][ci]}</b><span>${esc(c.t)}.</span></span>${nums(cr, g)}</button>` }).join('') + `</div></section>` }).join('') + `</div>`;
   } else if (S.sub === null) {
@@ -301,7 +301,7 @@ function clearLens() { S.sub = null; S.all = false; S.beg = false; S.pop = false
 const top0 = () => { $('main').scrollTop = 0 };
 function route(first) {
   const raw = location.hash.slice(1), h = raw.split('-'); lastHash = location.hash;
-  if (document.getElementById('home') && (raw === '' || raw === 'home' || raw === 'releases')) return;   // Home and Releases are other views of this page
+  if (document.getElementById('home') && (raw === '' || raw === 'home' || raw.indexOf('releases') === 0)) return;   // Home and Releases are other views of this page
   clearLens(); S.q = ''; S.sort = 'stars';
   const eco = v => { if (v !== '' && C.tree[+v]) S.eco = +v }, cardv = v => { const [g, c] = String(v).split('-'); if (C.tree[+g] && C.tree[+g].cards[+c]) { S.eco = +g; S.card = +c } },
     era = v => { if (v !== '' && C.eras[+v]) S.era = +v }, list = v => { if (LISTS[v]) S.list = v };
@@ -325,7 +325,7 @@ function route(first) {
 // draw the page for the state as it now stands and write that state to the address
 function go(keepUndo, replace) { if (!keepUndo) S.undo = null; S.shown = {}; browse(); top0(); sync(replace) }
 document.addEventListener('change', e => {
-  const i = e.target; if (i.type !== 'checkbox') return;
+  const i = e.target; if (i.type !== 'checkbox' || document.body.dataset.view === 'releases') return;   // the Releases panel handles its own boxes
   if (i.dataset.star) { const k = +i.dataset.star; i.checked ? S.stars.add(k) : S.stars.delete(k) }
   else if (i.dataset.card) { S.sub = null; S.all = false; const [g, c] = i.dataset.card.split('-').map(Number); if (i.checked) { S.eco = g; S.card = c } else { S.card = null; S.eco = null } }
   else if (i.dataset.eco) { S.sub = null; S.all = false; S.card = null; S.eco = i.checked ? +i.dataset.eco : null }

@@ -87,3 +87,141 @@
 .rtags .tsrc{display:inline-flex;align-items:center;gap:5px}
 @media (max-width:640px){.rsp{flex:1 1 100%}.rsp button{flex:1}.rtop .rsrc a.rx{flex:1 1 100%;justify-content:center}}
 .rtags .tstar{background:linear-gradient(180deg,#2e3037,#121316);color:#ffd257;letter-spacing:2px;font-size:13px}
+
+/* 6 Dec e: the Releases view on a light page, in the house style: one line at the top, three category tones, floating tinted cards.
+   Core platform is lavender, Agents is mint, Apps marketplace is peach; a card, its path pill and its filter all carry the same tone. */
+.rel{--k0:#ece7fb;--k0s:#5a45b0;--k1:#dcf2e6;--k1s:#1e6a46;--k2:#fde5d6;--k2s:#a2481a;gap:12px}
+.k0{--kb:var(--k0);--ks:var(--k0s)}.k1{--kb:var(--k1);--ks:var(--k1s)}.k2{--kb:var(--k2);--ks:var(--k2s)}
+.rtop{display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:14px;margin:0 2px}
+.rtop h1{flex:none;font:700 21px/28px var(--ui);letter-spacing:-.012em}
+.rshown{flex:none;font:650 14px/20px var(--ui);color:var(--ink2)}
+.rsrc{margin-left:auto;display:flex;flex-wrap:nowrap;gap:8px;min-width:0}
+.rsp{flex:0 1 auto;min-width:0;border-radius:12px;background:var(--s1);box-shadow:0 1px 2px rgba(12,18,40,.1),0 6px 14px -8px rgba(12,18,40,.3),inset 0 0 0 1px color-mix(in srgb,var(--ink2) 16%,transparent)}
+.rtop .rsrc .rsp a{order:0;width:34px;box-shadow:none;color:var(--ink)}
+.rsp button{min-height:38px;padding:0 12px 0 0;gap:0;flex-direction:row;align-items:baseline;white-space:nowrap}
+.rsp button b{font:700 13.5px/18px var(--ui);margin-right:7px}
+.rsp button i{font:500 12.5px/18px var(--ui)}
+.rsp:has(button[aria-pressed="true"]){background:#17181c;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.rsp button[aria-pressed="true"],.rsp button[aria-pressed="true"] i,.rsp:has(button[aria-pressed="true"]) a{color:#fff !important}
+.rcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rcat{display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:6px;padding:8px 10px 8px 14px;border-radius:16px;background:var(--kb);box-shadow:0 1px 2px rgba(12,18,40,.08),0 10px 20px -12px rgba(12,18,40,.3),inset 0 1px 0 rgba(255,255,255,.7)}
+.rcat h2{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-right:auto;font:700 14.5px/18px var(--ui);letter-spacing:-.005em;color:var(--ks)}
+.rcat h2 span{font:600 12.5px/16px var(--ui);color:var(--ks);opacity:.8}
+.rp{flex:0 1 auto;min-width:0;flex-direction:row;gap:6px;min-height:36px;padding:0 10px;border-radius:11px;background:#fff;color:#17181c;box-shadow:0 1px 2px rgba(12,18,40,.1),0 5px 10px -6px rgba(12,18,40,.3)}
+.rp b{font:650 13px/18px var(--ui)}.rp i{font:600 12.5px/18px var(--ui);color:#596175}
+.rp[aria-pressed="true"]{background:var(--ks);color:#fff;box-shadow:0 2px 0 color-mix(in srgb,var(--ks) 60%,#000),0 8px 14px -6px color-mix(in srgb,var(--ks) 60%,transparent)}
+.rp[aria-pressed="true"] i{color:#fff}
+.rmon{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.rmh{display:flex;align-items:baseline;gap:12px;margin:0 2px;font:700 22px/28px var(--ui);letter-spacing:-.012em;color:var(--ink)}
+.rmh span{font:600 14px/20px var(--ui);color:var(--ink2)}
+.rgrid{gap:14px}
+.rcard{grid-template-columns:58px minmax(0,1fr);padding:14px 16px 14px 14px;border-radius:18px;background:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--kb) 55%,#fff) 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 4px 0 0 var(--ks),0 1px 2px rgba(12,18,40,.1),0 3px 0 color-mix(in srgb,var(--ks) 22%,#fff),0 18px 28px -16px rgba(12,18,40,.4)}
+.rcard:hover{transform:translateY(-4px)}
+.rd{min-height:56px;border-radius:13px;background:var(--kb);color:var(--ks);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.rd b{color:var(--ks)}
+.rtags .tp{background:var(--ks);color:#fff}
+.rtags .tp u{color:#fff;opacity:.75}
+.rtags .tsrc{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink2) 30%,transparent);color:#3c4457}
+@media (max-width:1250px){.rtop{flex-wrap:wrap}.rsrc{flex-wrap:wrap;margin-left:0}.rcats{grid-template-columns:1fr}}
+@media (max-width:640px){.rcat{flex-wrap:wrap}.rcat h2{flex:1 1 100%;flex-direction:row;gap:8px;align-items:baseline}.rp{flex:1 1 40%}.rsp{flex:1 1 100%}}
+.rsp{flex:none;display:inline-flex;align-items:center}
+.rtop .rsrc .rsp a{display:grid;place-items:center;align-self:stretch;width:32px}
+.rsp button{align-items:center;padding:0 12px 0 0}
+.rcat{flex-direction:column;align-items:stretch;gap:5px;padding:7px 10px 10px}
+.rcat h2{flex-direction:row;align-items:baseline;gap:8px;margin:0 0 0 2px;font-size:13.5px;line-height:18px}
+.rcat .rps,.rcat{--g:6px}
+.rcat .rp{flex:1 1 0}
+.rcat>.rp{display:flex}
+.rcat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 6px}
+.rcat h2{grid-column:1/-1}
+.rp{justify-content:center;padding:0 6px}
+.rp b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.rcat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rcat{grid-template-columns:1.25fr 1.1fr 1fr 1fr}
+.rcat.k1{grid-template-columns:.9fr 1.45fr 1fr .8fr}
+.rcat.k2{grid-template-columns:1.3fr 1fr 1.2fr 1fr}
+.rp b{overflow:visible;text-overflow:clip}
+@media (max-width:640px){.rcat,.rcat.k1,.rcat.k2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 6 Dec f: after the owner's design rules (Design/DESIGN-PREFERENCES.md, Components). A group card is a white floating card with a coloured
+   3D icon tile, a strong name and a readable count; its choices are bubble pills that share one light fill and turn dark when chosen.
+   Nothing is stretched to fill a row. A release card is white; its category shows only on its left edge and its path pill. */
+.rel{--k0:#ece7fb;--k0s:#6a52cf;--k1:#dcf2e6;--k1s:#1f8a5a;--k2:#fde5d6;--k2s:#d9652a}
+.rcats{gap:16px}
+.rcat,.rcat.k1,.rcat.k2{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px 16px 16px;border-radius:22px;background:#fff;
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(12,18,40,.1),0 3px 0 rgba(12,18,40,.06),0 22px 34px -18px rgba(12,18,40,.38);transition:transform .16s ease-out}
+.rcat:hover{transform:translateY(-3px)}
+.rch{display:flex;align-items:center;gap:12px}
+.rtile{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--ks) 70%,#fff),var(--ks));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 3px 0 color-mix(in srgb,var(--ks) 55%,#000),0 12px 16px -8px color-mix(in srgb,var(--ks) 70%,transparent)}
+.rcat h2{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin:0;font:700 19px/24px var(--ui);letter-spacing:-.012em;color:#17181c}
+.rcat h2 span{font:600 14px/19px var(--ui);color:#454953;opacity:1;font-variant-numeric:tabular-nums}
+.rps{display:flex;flex-wrap:wrap;gap:8px}
+.rcat .rp,.rp{flex:none;display:inline-flex;flex-direction:row;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;background:linear-gradient(180deg,#fbfcfe,#eef0f5);color:#17181c;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(12,18,40,.08),0 2px 0 rgba(12,18,40,.14),0 8px 12px -6px rgba(12,18,40,.3);transition:transform .14s ease-out}
+.rp:hover{transform:translateY(-2px)}
+.rp:active{transform:translateY(1px)}
+.rp b{font:700 13.5px/18px var(--ui)}
+.rp i{font:650 12.5px/18px var(--ui);color:#5a5d67}
+.rp[aria-pressed="true"]{background:linear-gradient(180deg,#2e3037,#121316);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #000,0 10px 14px -6px rgba(0,0,0,.5)}
+.rp[aria-pressed="true"] i{color:#e3e5e8}
+.rcard{background:#fff;box-shadow:inset 4px 0 0 var(--ks),inset 0 1px 0 #fff,0 1px 2px rgba(12,18,40,.1),0 3px 0 rgba(12,18,40,.06),0 20px 30px -18px rgba(12,18,40,.4)}
+.rd{background:#f1f3f7;color:#454953;box-shadow:inset 0 1px 0 #fff}
+.rd b{color:#17181c}
+.rtags .tp{background:var(--ks)}
+@media (max-width:640px){.rcat,.rcat.k1,.rcat.k2{padding:12px}}
+.rcat,.rcat.k1,.rcat.k2{padding:14px 12px 16px 14px}
+.rps{flex-wrap:nowrap;gap:6px}
+.rcat .rp,.rp{padding:0 10px;gap:6px}
+.rp b{font-size:13px}.rp i{font-size:12px}
+@media (max-width:1250px){.rps{flex-wrap:wrap}}
+
+/* 6 Dec g: filters move into a left panel built like Browse's: Date (a year, then its months), the three categories with their parts, Sources.
+   The main column is the timeline with one line above it: title, count, order. */
+.relshell{display:grid;grid-template-columns:304px minmax(0,1fr);gap:24px;align-items:start}
+#relrail{position:sticky;top:calc(var(--strip-h,74px) + 6px);max-height:calc(100vh - var(--strip-h,74px) - 16px);overflow-y:auto;background:none;box-shadow:none;border-radius:0;gap:12px;padding:6px 12px 24px;margin:-6px -12px 0;scrollbar-width:thin}
+.relmain{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rtop{margin:4px 2px 0}
+.rsort{margin-left:auto;display:inline-flex;gap:6px}
+.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ryear{display:flex;flex-direction:column;gap:7px;padding:8px 6px 10px}
+.ryear + .ryear{margin-top:2px}
+.ry{align-self:flex-start;display:inline-flex;align-items:baseline;gap:8px;min-height:30px;padding:0 12px;border-radius:999px;background:linear-gradient(180deg,#fbfcfe,#eef0f5);color:#17181c;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(12,18,40,.08),0 2px 0 rgba(12,18,40,.14),0 6px 10px -6px rgba(12,18,40,.3);cursor:pointer}
+.ry b{font:700 15px/20px var(--ui);font-variant-numeric:tabular-nums}.ry i{font:650 12.5px/18px var(--ui);font-style:normal;color:#5a5d67}
+.rms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.rm{min-height:32px;border-radius:10px;background:linear-gradient(180deg,#fbfcfe,#eef0f5);color:#17181c;font:650 12.5px/1 var(--ui);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(12,18,40,.08),0 2px 0 rgba(12,18,40,.12),0 6px 10px -6px rgba(12,18,40,.28);cursor:pointer;transition:transform .14s ease-out}
+.rm:hover{transform:translateY(-2px)}
+.rm[disabled]{background:none;box-shadow:none;color:var(--ink3,#8a8e98);opacity:.45;cursor:default;transform:none}
+.rm[aria-pressed="true"],.ry[aria-pressed="true"]{background:linear-gradient(180deg,#2e3037,#121316);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #000,0 8px 12px -6px rgba(0,0,0,.5)}
+.ry[aria-pressed="true"] i{color:#e3e5e8}
+.rsrcg .lab{display:inline-flex;align-items:center;gap:8px}
+.rout{color:#e2632f;font:700 14px/1 var(--ui);text-decoration:none;padding:4px}
+#relrail .fopt .sym svg{width:17px;height:17px}
+@media (max-width:1250px){.rgrid{grid-template-columns:1fr}}
+@media (max-width:900px){.relshell{grid-template-columns:1fr;gap:12px}#relrail{position:static;max-height:none;overflow:visible;padding:0;margin:0}.rsort{margin-left:0}}
+
+/* 6 Dec h: the line above the list holds the title, the sort menu and the quick filters, as Browse does */
+.rtop{flex-wrap:wrap;gap:10px 12px}
+.rtop .sortw{position:relative;flex:none}
+.rtop .spills{flex:0 1 auto;flex-wrap:nowrap}
+.rtop .rshown{margin-left:auto}
+.rlinks{margin:6px 6px 2px;font:500 13.5px/20px var(--ui);color:var(--ink2)}
+.rlinks a{color:var(--ink);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rtop .rshown{order:9}
+.rtop .sortbtn .chev{transform:rotate(0deg)}
+.rtop .sortbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+/* 6 Dec i: every group in the Releases panel is its own raised white card, exactly as in Browse. Nothing is written on the bare page. */
+#relrail .fgroup{gap:10px;padding:12px;border-radius:var(--r-lg);background:var(--s1);box-shadow:var(--e2)}
+#relrail .fgroup.shut{padding:8px 12px}
+.relmain .rtop{padding:8px 12px;border-radius:var(--r-lg);background:var(--s1);box-shadow:var(--e2);margin:0}
+.rmh{padding:0 4px}
+
+/* 6 Dec j: the line above the list is a plain row, as in Browse, not a card; the count sits in it */
+.relmain .rtop{padding:2px 2px 0;border-radius:0;background:none;box-shadow:none;flex-wrap:nowrap;gap:10px}
+.rtop h1{font-size:20px}
+.rtop .rshown{order:0;margin-left:0;font-variant-numeric:tabular-nums}
+.rtop .spills{margin-left:auto}
+.rel{--k0:#eeebf8;--k0s:#8377c4;--k1:#e3f1ea;--k1s:#5c9e83;--k2:#f9ebe1;--k2s:#cf8a5e}
+@media (max-width:1250px){.relmain .rtop{flex-wrap:wrap}.rtop .spills{margin-left:0}}
