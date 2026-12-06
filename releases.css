@@ -86,3 +86,4 @@
 .rtop .rsrc a.rx::after{color:#ff9466}
 .rtags .tsrc{display:inline-flex;align-items:center;gap:5px}
 @media (max-width:640px){.rsp{flex:1 1 100%}.rsp button{flex:1}.rtop .rsrc a.rx{flex:1 1 100%;justify-content:center}}
+.rtags .tstar{background:linear-gradient(180deg,#2e3037,#121316);color:#ffd257;letter-spacing:2px;font-size:13px}

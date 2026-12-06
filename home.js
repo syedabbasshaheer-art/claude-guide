@@ -25,14 +25,19 @@ const head = (href, t, go) => `<div class="shead"><h2><a href="${href}">${t}</a>
 // how many articles each half-year holds (row field 9 in catalog-data.js, counted 6 Dec 2026)
 const ERA_N = [343, 1051, 197, 308, 330, 90];
 function hero() {
-  const f = G.top5[0];
+  const f = G.top5[0], RL = window.RELEASES || [], MONS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  // the release pick: the newest three-star release of the month before the newest one on record
+  const newest = RL.length ? RL[0].d.slice(0, 7) : '', pm = newest ? (newest.slice(5) === '01' ? (+newest.slice(0, 4) - 1) + '-12' : newest.slice(0, 5) + String(+newest.slice(5) - 1).padStart(2, '0')) : '';
+  const rp = RL.find(r => r.d.startsWith(pm) && r.r === 3) || RL.find(r => r.r === 3) || RL[0];
+  const NOW = newest ? `${MONS[+newest.slice(5) - 1]} ${newest.slice(0, 4)}` : G.month.name, rday = rp ? `${+rp.d.slice(8)} ${MONS[+rp.d.slice(5, 7) - 1]} ${rp.d.slice(0, 4)}` : '';
   return `<p class="letter"><span class="dear">Dear reader,</span> Anthropic publishes about Claude in seven places: <a href="https://claude.com/marketplace" target="_blank" rel="noopener">marketplace</a>, <a href="https://platform.claude.com/docs" target="_blank" rel="noopener">developer docs</a>, <a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code docs</a>, <a href="https://support.claude.com" target="_blank" rel="noopener">help centre</a>, <a href="https://claude.com/resources" target="_blank" rel="noopener">resource library</a>, <a href="https://www.anthropic.com/research" target="_blank" rel="noopener">research pages</a> and <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">news</a>. Releases are logged in four more: <a href="https://claude.com/changelog" target="_blank" rel="noopener">changelog</a>, <a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">platform release notes</a>, <a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noopener">Claude apps release notes</a> and <a href="https://x.com/ClaudeDevs" target="_blank" rel="noopener">Claude Devs on X</a>. This is one map of all of it: ${n(own)} articles, ${n(G.groups[2].c)} apps and ${n((window.RELEASES || []).length)} releases, categorised by Core platform, Agents and Apps.</p><section class="hero">
     <a class="feature" href="${esc(f.u)}" target="_blank" rel="noopener">
       <img src="covers/photo/1-0-4.jpg" alt="">
-      <span class="ftxt"><span class="eyebrow">Editor's first pick, ${G.month.name} ${stars(3)}</span><b>${esc(f.t)}</b><span class="why">${esc(f.w || '')}</span><span class="cta">Read it</span></span>
+      <span class="ftxt"><span class="eyebrow">Editor's first pick, ${NOW}: article ${stars(3)}</span><b>${esc(f.t)}</b><span class="why">${esc(f.w || '')}</span><span class="cta">Read it</span></span>
     </a>
+    ${rp ? `<a class="feature frel" href="${esc(rp.u)}" target="_blank" rel="noopener"><span class="ftxt"><span class="eyebrow">Editor's first pick, ${NOW}: release ${stars(rp.r || 3)}</span><b>${esc(rp.t)}</b><span class="why">${esc(rp.s)}</span><span class="frow"><span class="cta">Read it</span><span class="fdate">Released ${rday}</span></span></span></a>` : ''}
     <div class="stats">
-      <a class="stat all" href="catalog.html#stars-321"><span class="sl">All starred</span><b>${n(allStarred)}</b><span>of ${n(total)} articles and apps</span></a>
+      <a class="stat all" href="releases.html"><span class="sl">Releases</span><b>${n(RL.filter(r => r.r).length)}</b><span>starred, of ${n(RL.length)} releases</span></a>
       ${G.groups.map((g, i) => `<a class="stat" href="catalog.html#eco-${i}"><span class="sl">${i === 2 ? 'Apps' : g.g}</span><b>${n(starred(g))}</b><span>starred, of ${n(g.c)} ${i === 2 ? 'apps' : 'articles'}</span></a>`).join('')}
     </div></section>`;
 }
@@ -44,7 +49,7 @@ function timeline() {
 function picks() {
   const shelves = [['list-friend', 'Send to a friend', window.FRIEND], ['month', `New in ${month}`, G.month.items], ['list-top', 'Top five of all time', G.top5.slice(1)], ['list-leaders', 'Category leaders', G.groups.flatMap(g => g.cards.map(c => c.subs.flatMap(s => s.top).sort((p, q) => q.s - p.s)[0])).filter(Boolean)]];
   const ph = x => { const p = [...(TAGPHOTO[x.k] || TAGPHOTO.Apps), ...SPARE].find(k => !usedTh.has(k)) || SPARE[0]; usedTh.add(p); return `covers/photo/s/${p}.jpg` };
-  return `<section class="sec picksec">${head('catalog.html#list-top', `Editor's picks, ${G.month.name}`)}<div class="shelves">` +
+  return `<section class="sec picksec">${head('catalog.html#list-top', `Editor's picks, ${(window.RELEASES || []).length ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+window.RELEASES[0].d.slice(5, 7) - 1] + ' ' + window.RELEASES[0].d.slice(0, 4) : G.month.name}`)}<div class="shelves">` +
     shelves.map(s => { const x = s[2][0], rest = s[2].slice(1, 3);
       return `<div class="shelf"><a class="sh" href="catalog.html#${s[0]}"><b>${s[1]}</b><span>See all</span></a>` +
         `<a class="lead" href="${esc(x.u)}" target="_blank" rel="noopener"><img src="${ph(x)}" alt="" decoding="async"><span>${esc(x.t)}</span></a>` +
